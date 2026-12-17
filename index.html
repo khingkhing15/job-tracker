@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Speculative application tracker</title>
-<meta name="claude:search" content="A personal job search tracker for speculative applications. Add organisations to a shortlist, research them, draft a short pitch email with live checks, log when it was sent and see when to follow up. Drag organisations between stages on a train line, tick off the next task with one tap, or answer guided questions while the email builds itself. A daily mood check-in limits how many tasks show, to prevent burnout, and a news section sums up the job market for user research and business development. Dark green and cream. Also a job application CRM or outreach pipeline.">
+<meta name="claude:search" content="A personal job search tracker for speculative applications. Add organisations to a shortlist, research them, draft a short pitch email with live checks, log when it was sent and see when to follow up. Drag organisations between stages on a train line, tick off the next task with one tap, or answer guided questions while the email builds itself. A daily mood check-in limits how many tasks show, to prevent burnout, and a news section sums up the job market for user research, business development and psychology. Dark green and cream. Also a job application CRM or outreach pipeline.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 <style>
@@ -88,16 +88,16 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>select,labe
 </style>
 <main class="band"><div class="in">
 <form id="add"><label>Organisation<input id="qName" required maxlength="120" autocomplete="off" placeholder="A team you'd like to work with"></label>
-<label>Pitch as<select id="qTrack"><option>User research</option><option>Business development</option></select></label>
+<label>Pitch as<select id="qTrack"><option>User research</option><option>Business development</option><option>Psychology</option></select></label>
 <button class="go" id="qGo" disabled>Add to shortlist</button></form>
 <p id="msg" role="status" hidden></p>
-<div class="bar"><h2 id="ttl">Do next</h2><div class="tools"><input id="find" type="search" placeholder="Search" aria-label="Search organisations"><select id="fTrack" aria-label="Filter by track"><option value="">Both tracks</option><option>User research</option><option>Business development</option></select><button id="csv" type="button">Copy as table</button><button id="meBtn" type="button">Your details</button></div></div>
+<div class="bar"><h2 id="ttl">Do next</h2><div class="tools"><input id="find" type="search" placeholder="Search" aria-label="Search organisations"><select id="fTrack" aria-label="Filter by track"><option value="">All tracks</option><option>User research</option><option>Business development</option><option>Psychology</option></select><button id="csv" type="button">Copy as table</button><button id="meBtn" type="button">Your details</button></div></div>
 <ul id="list"></ul><div id="calm" hidden><p></p><button type="button" id="showAll"></button></div><div id="empty" class="empty"><p>Opening your list…</p></div>
 </div></main>
 
 <style>
 .news{background:var(--card);border-top:1px solid var(--line)}.news h2{font-size:26px}.news h3{font:600 20px/1.3 Fraunces,Georgia,serif;margin:30px 0 4px}
-.nt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.nt button{font-size:15px;padding:6px 14px}.nt [aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.nt a{min-height:44px;display:flex;align-items:center;margin-right:14px;font-weight:600}.nt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.nt button{font-size:15px;padding:6px 14px}.nt [aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
 #know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}#know article{border-top:1px solid var(--line);padding:18px 0}#know h4{margin:4px 0 6px;font-size:18px;line-height:1.35}#know p{margin:0}#know .so{margin-top:8px;color:var(--teal);font-weight:600}
 #heads{list-style:none;margin:8px 0 0;padding:0}#heads li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}#heads a{font-weight:600}
 @media(max-width:760px){#know{grid-template-columns:minmax(0,1fr)}}
@@ -105,6 +105,7 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>select,labe
 <section class="band news" aria-labelledby="newsH"><div class="in"><h2 id="newsH">Job market news</h2>
 <div id="nQuiet" hidden><p>News is tucked away while you're having a harder day. You won't miss anything by skipping it.</p><button type="button" id="nShow">Show it anyway</button></div>
 <div id="nBody"><div class="nt" id="nTabs" role="group" aria-label="Filter news"></div><h3>Worth knowing</h3><p class="small" id="nAge" style="margin:0 0 12px"></p><div id="know"></div>
+<div id="psy" hidden><h3>Where psychology jobs are advertised</h3><p style="margin:0 0 10px;max-width:64ch">NHS services mostly hire through formal adverts. Speculative pitches tend to suit charities, private clinics and university research groups better.</p><div class="nt" style="margin:0"><a href="https://www.jobs.nhs.uk/">NHS Jobs</a><a href="https://www.jobs.ac.uk/">jobs.ac.uk, for research assistants</a><a href="https://www.civilservicejobs.service.gov.uk/">Civil Service Jobs</a><a href="https://www.charityjob.co.uk/">CharityJob</a></div></div>
 <div id="live" hidden><h3>Latest headlines</h3><p class="small" style="margin:0">Collected automatically from Google News, so some may be less relevant.</p><ul id="heads"></ul></div></div></div></section>
 <style>
 .tips{background:light-dark(#dfe9dc,#18261d)}.tips .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.tips h2{font-size:24px}.tips ul{padding-left:20px;margin:12px 0 0}.tips li{margin-bottom:7px}
@@ -138,7 +139,7 @@ textarea{resize:vertical;min-height:76px}#f_body{min-height:290px}
 <div class="body">
 <fieldset><legend>Where it stands</legend>
 <label>Stage<select id="f_stage"></select></label>
-<label>Pitch as<select id="f_track"><option>User research</option><option>Business development</option></select></label>
+<label>Pitch as<select id="f_track"><option>User research</option><option>Business development</option><option>Psychology</option></select></label>
 <label>Sent on<input id="f_sent" type="date"></label><label>Followed up on<input id="f_followed" type="date"></label>
 <p class="w small" id="nextLine" style="margin:0"></p>
 <label>Next step<input id="f_step" placeholder="Call, interview, send samples"></label><label>Next step date<input id="f_stepDate" type="date"></label>
@@ -168,6 +169,7 @@ textarea{resize:vertical;min-height:76px}#f_body{min-height:290px}
 <label>Your name<input id="u_name" autocomplete="name"></label><label>Link to your work<input id="u_link" type="url" placeholder="https://"></label>
 <label class="w">About you, for user research<textarea id="u_ux" placeholder="I'm a user researcher with…"></textarea></label>
 <label class="w">About you, for business development<textarea id="u_bd" placeholder="I work in business development, and…"></textarea></label>
+<label class="w">About you, for psychology<textarea id="u_ps" placeholder="I'm a psychology graduate with…"></textarea></label>
 <label class="w">Projects you can lead with, one per line<textarea id="u_projects"></textarea></label></fieldset>
 <fieldset><legend>Back up or move to another device</legend><p class="w small" style="margin:0">Download a backup here, then restore it in another browser. It includes your mood check-ins and notes, so keep it somewhere private. Restoring adds to your list and replaces matching entries.</p>
 <div class="w row"><button type="button" id="bk">Download backup</button><button type="button" id="rsB">Restore backup</button><input id="rs" type="file" accept=".json,application/json" hidden></div></fieldset></div></dialog>
@@ -217,12 +219,16 @@ const wOK=o=>{const r={};if(o&&typeof o==='object')for(const[k,v]of Object.entri
 let wmem={};const well=()=>{try{return wOK(JSON.parse(localStorage.getItem(WK)||'{}'))}catch(e){return wmem}},wsave=o=>{wmem=o;try{localStorage.setItem(WK,JSON.stringify(o))}catch(e){}};
 const now=()=>well()[today()]||{m:0,w:[],n:'',done:0},setW=p=>{const o=well(),t=today();o[t]={...now(),...p};wsave(o)};
 const face=m=>`<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="${TINT[m]}"/><circle cx="18" cy="21" r="2.6" fill="#1a2e22"/><circle cx="34" cy="21" r="2.6" fill="#1a2e22"/><path d="${MOUTH[m]}" fill="${m===5?'#1a2e22':'none'}" stroke="#1a2e22" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-// Summaries checked on NEWSDAY. Topics: r user research, b business development, m UK market
-const NEWSDAY='2026-12-17',TOP={'':'All',r:'User research',b:'Business development',m:'UK market'};
+// Summaries checked on NEWSDAY. Topics: r user research, b business development, p psychology, m UK market
+const NEWSDAY='2026-12-17',TOP={'':'All',r:'User research',b:'Business development',p:'Psychology',m:'UK market'};
 const NEWS=[
 ['r','2026-12-16','Researchers are finding work beyond tech companies','US hiring of user researchers is far below its 2022 level. Yet of those who changed jobs and stayed in research, 42% went to employers outside tech.','Include charities, health, finance and public services on your shortlist.','UX Research in 2026, Jyothi (Substack)','https://jyothiwrites.substack.com/p/2026-ux-research-biggest-moments'],
 ['r','2026-11-16','Junior research roles are scarce, and AI comes up often','In a sample of 1,593 US job adverts, around 10% were aimed at early-career researchers and 35% mentioned AI.','Show any survey, statistics or AI evaluation work you have done.','The Voice of User','https://www.thevoiceofuser.com/who-is-getting-hired-in-ux-research-in-2026-and-what-theyre-getting-paid/'],
 ['b','2026-06-08','Business development is a bright spot for new starters','LinkedIn data shows UK entry-level hiring up 16% for business development representatives, while 30 of the 38 entry-level jobs it tracked were shrinking. The report does not state the comparison period.','This may be your easier track for a first yes.','GOV.UK','https://www.gov.uk/government/publications/entry-level-hiring-in-the-uk-a-snapshot/a-snapshot-of-entry-level-hiring-in-the-uk'],
+['p','2026-11-05','Assistant psychologist posts ask about your accreditation first','Adverts usually want a psychology degree that makes you eligible for BPS graduate membership, known as GBC. Most NHS posts are at Band 4 or 5, which start at £28,392 and £32,073 outside London.','If your conversion course gives you GBC, say so near the top of your CV.','Clarifio','https://www.clarifio.co.uk/blog/how-to-get-an-assistant-psychologist-job'],
+['p','2026-04-07','Trainee wellbeing practitioners are paid while they train','Trainees in London NHS Talking Therapies services study one day a week and work the other four, with course fees covered. Applications for October 2026 opened in late April.','If dates are similar next year, start checking in March.','Central and North West London NHS','https://talkingtherapies.cnwl.nhs.uk/news/LDN-PWP-recruit'],
+['p','2026-09-15','Public bodies hire behavioural scientists too','The UK Health Security Agency advertised a permanent behavioural scientist post this autumn, using behavioural and social science to protect public health.','A good fit if you like both psychology and user research.','BehavioralEconomics.com','https://www.behavioraleconomics.com/job/behavioural-scientist-24/'],
+['p','2026-10-25','Clinical training is a long route, so plan for it','For 2026, 6,236 people applied for 1,133 NHS-funded clinical psychology places. About 18% got one.','Related paid work in charities, research or community services counts as progress.','Aspiring Clinical Psych, using Clearing House figures','https://aspiringclinicalpsych.com/clinical-psychology-job-shortage-uk/'],
 ['m','2026-12-17','The very smallest firms have cut back most','Firms with fewer than 10 staff had 38% fewer vacancies this autumn than last. Those with 10 to 49 staff had slightly more.','Start with studios and agencies of 10 people or more.','ByteStart, using ONS figures','https://www.bytestart.co.uk/news-insights/small-business-job-vacancies-employment-costs/'],
 ['m','2026-12-15','Vacancies are low but fairly steady','The UK had about 704,000 vacancies from September to November, slightly fewer than in the summer.','Slow replies say more about the market than about you.','Office for National Statistics','https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/jobsandvacanciesintheuk/december2026'],
 ['m','2026-12-07','London is hiring while the UK overall slows','Recruiters in London placed more people in permanent jobs for a fifth month in November. Across the UK, placements fell.','Add a few London or hybrid teams if that could work for you.','KPMG and REC, via S&P Global','https://www.pmi.spglobal.com/Public/Home/PressRelease/14e67d2777214de4aedc284fa334ca5c']];
@@ -232,7 +238,7 @@ function news(){const m=now().m,low=(m===1||m===2)&&nOpen!==today();$('nQuiet').
  html($('nTabs'),Object.entries(TOP).map(([k,v])=>`<button type="button" data-n="${k}" aria-pressed="${nTop===k}">${v}</button>`).join(''));
  const age=(day(today())-day(NEWSDAY))/864e5;$('nAge').textContent=`Summaries checked on ${fday(NEWSDAY)}.${age>45?' They may be out of date.':''}`;
  html($('know'),NEWS.filter(n=>!nTop||n[0]===nTop).map(n=>`<article><span class="small">${TOP[n[0]]}, ${fday(n[1])}</span><h4>${esc(n[2])}</h4><p>${esc(n[3])}</p><p class="so">${esc(n[4])}</p><p class="small" style="margin-top:8px">Source: <a href="${esc(n[6])}">${esc(n[5])}</a></p></article>`).join(''));
- const h=live.filter(x=>!nTop||x.topic===nTop).slice(0,nTop?6:9);$('live').hidden=!live.length;
+ const h=live.filter(x=>!nTop||x.topic===nTop).slice(0,nTop?6:9);$('live').hidden=!live.length;$('psy').hidden=nTop!=='p';
  html($('heads'),h.map(x=>`<li><a href="${esc(x.url)}">${esc(x.title)}</a><br><span class="small">${esc([x.source,fday(x.date)].filter(Boolean).join(', '))}</span></li>`).join('')||'<li class="small">No recent headlines for this topic.</li>')}
 $('nTabs').onclick=e=>{const k=e.target.dataset?.n;if(k!==undefined){nTop=k;news();$('nTabs').querySelector(`[data-n="${k}"]`).focus()}};$('nShow').onclick=()=>{nOpen=today();news()};
 if(/^https?:$/.test(location.protocol))fetch('api/news').then(r=>r.ok?r.json():{}).then(d=>{live=(Array.isArray(d.items)?d.items:[]).filter(x=>x&&/^https:\/\//.test(x.url)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&x.title&&TOP[x.topic]).filter((x,i,l)=>l.findIndex(y=>y.title===x.title)===i).sort((a,b)=>b.date.localeCompare(a.date));news()}).catch(()=>{});
@@ -277,7 +283,7 @@ function draw(){
  moods();html($('list'),shown.map(([r,n,d])=>`<li><button type="button" class="r" data-id="${esc(r.id)}"><span><strong>${esc(r.name)}</strong><span class="small">${esc([r.track,r.contact].filter(Boolean).join(', '))}</span></span><span>${esc(n)}</span><span class="due ${d&&d<=t?'now':''}">${d?(d<t?'Since '+fmt(d):d===t?'Today':fmt(d)):esc(r.stage)}</span></button><button type="button" class="act" data-a="${esc(r.id)}" aria-label="${esc(act(r)[0]+': '+r.name)}">${esc(act(r)[0])}</button></li>`).join(''));
  if(f||fa)[...$('list').querySelectorAll('button')].find(b=>f?b.dataset.id===f:b.dataset.a===fa)?.focus();
  $('empty').hidden=vis.length>0;
- if(!vis.length)$('empty').innerHTML=!ready?`<p>${err?'Your list could not be opened.':'Opening your list…'}</p>`:!all.length?`<h2>Start with one organisation</h2><p>Add a team whose work you already like. You'll then get prompts for what to research, a place to draft the email, and a date to follow up.</p><p>Choose one track for each. A pitch for both research and business development can look unfocused.</p>`:`<p>${q||tr?'Nothing matches that search.':stage?'Nothing at this stage.':'Nothing open. Add your next organisation above.'}</p>`;
+ if(!vis.length)$('empty').innerHTML=!ready?`<p>${err?'Your list could not be opened.':'Opening your list…'}</p>`:!all.length?`<h2>Start with one organisation</h2><p>Add a team whose work you already like. You'll then get prompts for what to research, a place to draft the email, and a date to follow up.</p><p>Choose one track for each. A pitch that covers several at once can look unfocused.</p>`:`<p>${q||tr?'Nothing matches that search.':stage?'Nothing at this stage.':'Nothing open. Add your next organisation above.'}</p>`;
  $('msg').hidden=!err;$('msg').textContent=err;$('qGo').disabled=!ready;
 }
 function panel(all){const r=rows[open];if(!r)return;
@@ -323,7 +329,7 @@ F.forEach(k=>$('f_'+k).addEventListener('input',e=>{const v=e.target.value,r=row
 $('chk').onchange=e=>{const k=e.target.dataset.k;if(k)put(open,{[k]:e.target.checked})};
 let undo=null,tt;const toast=(t,u)=>{$('tTxt').textContent=t;undo=u;$('undo').hidden=!u;$('toast').hidden=false;($('me').open?$('me'):$('gd').open?$('gd'):$('dlg').open?$('dlg'):document.body).append($('toast'));clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)};
 $('undo').onclick=()=>{undo&&undo();$('toast').hidden=true};
-const MK='speculative-tracker-me',MF=['name','link','ux','bd','projects'];
+const MK='speculative-tracker-me',MF=['name','link','ux','bd','ps','projects'];
 const me=()=>{let o={};try{o=JSON.parse(localStorage.getItem(MK))||{}}catch(e){}return Object.fromEntries(MF.map(k=>[k,String(o[k]??'')]))};
 const leads=()=>{const l=new Set([...me().projects.split('\n').map(x=>x.trim()),...Object.values(rows).map(r=>r.lead)].filter(x=>x&&x!=='Something else'));html($('f_lead'),['<option value="">Choose one project</option>',...[...l,'Something else'].map(x=>`<option value="${esc(x)}">${esc(x)}</option>`)].join(''))};
 $('meBtn').onclick=()=>{const u=me();MF.forEach(k=>$('u_'+k).value=u[k]);$('me').showModal()};$('meX').onclick=()=>$('me').close();
@@ -334,9 +340,9 @@ $('rs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
  for(const[id,x]of Object.entries(b.companies||{})){if(!/^[a-z0-9]+$/.test(id)||!x?.name)continue;const r={id};[...F,'added'].forEach(k=>{if(x[k]!=null)r[k]=String(x[k])});['sent','followed','stepDate'].forEach(k=>{if(r[k]&&!/^\d{4}-\d\d-\d\d$/.test(r[k]))r[k]=''});Object.keys(MAN).forEach(k=>r[k]=!!x[k]);if(!ST.includes(r.stage))r.stage='Shortlist';await db.doc('companies/'+id).set(r);n++}
  if(b.mood){wsave({...well(),...wOK(b.mood)});draw()}
  if(b.me){localStorage.setItem(MK,JSON.stringify(Object.fromEntries(MF.map(k=>[k,String(b.me[k]??'')]))));const u=me();MF.forEach(k=>$('u_'+k).value=u[k])}toast(`Restored ${n} ${n===1?'organisation':'organisations'}.`)}catch(x){toast("That file isn't a backup from this tracker.")}};
-const compose=r=>{const u=me(),ux=r.track==='User research',g=(k,t)=>(r[k]||'').trim()||'['+t+']',dot=s=>/[.!?\]]$/.test(s)?s:s+'.';
- const body=`Dear ${(r.contact||'').trim().split(/\s+/)[0]||'[name]'},\n\n${dot(g('hook',"something specific they're working on, and why it matters to you"))}\n\n${dot((ux?u.ux:u.bd).trim()||'[one sentence about you]')} ${dot(g('gain',"what they'd gain from you"))}\n\n${dot(g('proof','one or two sentences of proof'+(r.lead&&r.lead!=='Something else'?' from '+r.lead:'')))}\n\nWould you be open to a 15-minute chat about where I could be useful to ${r.name}? I'm free [two or three days or times] and happy to fit around you.\n\nMy CV is attached${u.link.trim()?', and you can see my work at '+u.link.trim().replace(/^https?:\/\//,''):''}.\n\nKind regards,\n${u.name.trim()||'[your name]'}`;
- return{subject:`${ux?'User researcher':'Business development'} interested in opportunities at ${r.name}`,body}};
+const compose=r=>{const u=me(),ux=r.track==='User research',ps=r.track==='Psychology',g=(k,t)=>(r[k]||'').trim()||'['+t+']',dot=s=>/[.!?\]]$/.test(s)?s:s+'.';
+ const body=`Dear ${(r.contact||'').trim().split(/\s+/)[0]||'[name]'},\n\n${dot(g('hook',"something specific they're working on, and why it matters to you"))}\n\n${dot((ux?u.ux:ps?u.ps:u.bd).trim()||'[one sentence about you]')} ${dot(g('gain',"what they'd gain from you"))}\n\n${dot(g('proof','one or two sentences of proof'+(r.lead&&r.lead!=='Something else'?' from '+r.lead:'')))}\n\nWould you be open to a 15-minute chat about where I could be useful to ${r.name}? I'm free [two or three days or times] and happy to fit around you.\n\nMy CV is attached${u.link.trim()?', and you can see my work at '+u.link.trim().replace(/^https?:\/\//,''):''}.\n\nKind regards,\n${u.name.trim()||'[your name]'}`;
+ return{subject:`${ux?'User researcher':ps?'Psychology graduate':'Business development'} interested in opportunities at ${r.name}`,body}};
 const fill=id=>{const r=rows[id],old={subject:r.subject||'',body:r.body||''};put(id,compose(r));if(open===id)panel(true);toast(old.body?'Draft replaced.':'Draft added. Fill any [gaps].',old.body?()=>{put(id,old);if(open===id)panel(true)}:null)};$('build').onclick=()=>fill(open);
 const opts=k=>[...$('f_'+k).options].filter(o=>o.value).map(o=>o.value);
 const Q=[['moment','Why is now a good time to write to them?','Pick the closest. It decides how you open.',1],['hook',"What are they working on that you'd mention?",'Look at their site, news and recent posts. One specific thing beats general praise.'],['contact','Who should read this?',"Find a name on their team page or LinkedIn, or ring and ask."],['gain','What would they gain from you?','Start with "I could help you" and keep it about them.'],['lead','Which one project proves it?','Just one, so the email stays focused.',1],['proof','What did you do on it, and what changed?','One or two sentences, with a real result if you have one.']];
