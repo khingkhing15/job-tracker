@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Speculative application tracker</title>
-<meta name="claude:search" content="A personal job search tracker for speculative applications. Add organisations to a shortlist, research them, draft a short pitch email with live checks, log when it was sent and see when to follow up. Drag organisations between stages on a train line, tick off the next task with one tap, or answer guided questions while the email builds itself. Dark green and cream. Also a job application CRM or outreach pipeline.">
+<meta name="claude:search" content="A personal job search tracker for speculative applications. Add organisations to a shortlist, research them, draft a short pitch email with live checks, log when it was sent and see when to follow up. Drag organisations between stages on a train line, tick off the next task with one tap, or answer guided questions while the email builds itself. A daily mood check-in limits how many tasks show, to prevent burnout. Dark green and cream. Also a job application CRM or outreach pipeline.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 <style>
@@ -53,6 +53,25 @@ header h1{font-size:clamp(32px,5vw,46px)}
 </div></header>
 
 <style>
+.mood{background:light-dark(#dfe9dc,#18261d)}.mood .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;align-items:start}.mood h2{font-size:26px}.mood p{margin:0;max-width:60ch}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:16px;max-width:460px}.faces button{border:0;padding:6px 2px;display:grid;justify-items:center;gap:6px;font-size:15px}.faces svg{width:52px;height:52px;transition:transform .15s}.faces button:hover svg{transform:scale(1.08)}.faces [aria-pressed=true]{background:var(--card);box-shadow:0 0 0 2px var(--teal)}
+#after{display:grid;gap:14px;margin-top:20px}#say{font-size:19px;font-weight:600;line-height:1.4}.why{display:flex;flex-wrap:wrap;gap:8px}.why button{min-height:44px;padding:6px 14px;font-size:15px;font-weight:400;border-color:light-dark(#9fb3a2,#4c6c5b)}.why [aria-pressed=true]{background:var(--teal);color:var(--on);font-weight:600}
+#tips2{margin:0;padding-left:20px}#tips2 li{margin-bottom:6px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 4px;margin-top:16px}#days button{border:0;padding:4px 0;display:grid;justify-items:center;gap:3px;font-size:13px;font-weight:400}#days svg,#days i{width:36px;height:36px;display:block}#days i{border:2px dashed light-dark(#9fb3a2,#4c6c5b);border-radius:50%}#days button:disabled{opacity:1}#days [aria-pressed=true]{background:var(--card)}
+#dayTxt{margin-top:12px!important}#heavy{background:var(--card);border-radius:10px;padding:16px 18px}
+.help{grid-column:1/-1;border-top:1px solid light-dark(#b9cbb9,#34463a)}.help summary{cursor:pointer;font-weight:600;min-height:48px;padding-top:14px}.help ul{margin:8px 0 0;padding-left:20px}.help li{margin-bottom:6px}
+#calm{border-radius:12px;background:var(--card);border:1px solid var(--line);padding:18px;margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}#calm p{margin:0;flex:1 1 260px}
+@media(max-width:760px){.mood .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band mood" aria-labelledby="moodH"><div class="in">
+<div><h2 id="moodH">How are you feeling today?</h2><div class="faces" id="faces" role="group" aria-labelledby="moodH"></div>
+<div id="after" hidden><p id="say" role="status"></p><p>Is anything weighing on you? <span class="small">Optional</span></p><div class="why" id="why" role="group" aria-label="What is weighing on you"></div><ul id="tips2"></ul>
+<label>A note to yourself<textarea id="moodNote" maxlength="2000" placeholder="Anything you want to get out of your head"></textarea></label></div></div>
+<div><h2>Your last two weeks</h2><div id="days"></div><p class="small" id="dayTxt"></p><button type="button" id="dayDel" hidden style="margin-top:10px">Delete this check-in</button><p id="heavy" style="margin-top:16px" hidden>It's been a heavy few days. Consider a full day away from job hunting, and tell someone you trust how it's going. If feeling low lasts more than two weeks or gets in the way of daily life, a GP can help.</p></div>
+<details class="help" id="help"><summary>Need to talk to someone?</summary><p>If you're in the UK:</p><ul><li><strong>Samaritans:</strong> call 116 123, free, day or night, about anything that's troubling you.</li><li><strong>Shout:</strong> text SHOUT to 85258, free and at any hour, if you'd rather type.</li><li><strong>NHS 111:</strong> call 111 and choose the mental health option if you need help urgently.</li><li><strong>999 or A&amp;E:</strong> if your life or someone else's is at risk.</li></ul></details>
+<p class="small" style="grid-column:1/-1">Check-ins stay in this browser and in any backup you download. This is a way to pace yourself, not a medical tool.</p>
+</div></section>
+<style>
 #add{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:10px;align-items:end}
 label{display:block;font-weight:600;font-size:15px}label>input,label>select,label>textarea{margin-top:5px;font-weight:400;font-size:16px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:34px 0 12px}.bar h2{font-size:26px}
@@ -73,7 +92,7 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>select,labe
 <button class="go" id="qGo" disabled>Add to shortlist</button></form>
 <p id="msg" role="status" hidden></p>
 <div class="bar"><h2 id="ttl">Do next</h2><div class="tools"><input id="find" type="search" placeholder="Search" aria-label="Search organisations"><select id="fTrack" aria-label="Filter by track"><option value="">Both tracks</option><option>User research</option><option>Business development</option></select><button id="csv" type="button">Copy as table</button><button id="meBtn" type="button">Your details</button></div></div>
-<ul id="list"></ul><div id="empty" class="empty"><p>Opening your list…</p></div>
+<ul id="list"></ul><div id="calm" hidden><p></p><button type="button" id="showAll"></button></div><div id="empty" class="empty"><p>Opening your list…</p></div>
 </div></main>
 
 <style>
@@ -139,7 +158,7 @@ textarea{resize:vertical;min-height:76px}#f_body{min-height:290px}
 <label class="w">About you, for user research<textarea id="u_ux" placeholder="I'm a user researcher with…"></textarea></label>
 <label class="w">About you, for business development<textarea id="u_bd" placeholder="I work in business development, and…"></textarea></label>
 <label class="w">Projects you can lead with, one per line<textarea id="u_projects"></textarea></label></fieldset>
-<fieldset><legend>Back up or move to another device</legend><p class="w small" style="margin:0">Download a backup here, then restore it in another browser. Restoring adds to your list and replaces matching entries.</p>
+<fieldset><legend>Back up or move to another device</legend><p class="w small" style="margin:0">Download a backup here, then restore it in another browser. It includes your mood check-ins and notes, so keep it somewhere private. Restoring adds to your list and replaces matching entries.</p>
 <div class="w row"><button type="button" id="bk">Download backup</button><button type="button" id="rsB">Restore backup</button><input id="rs" type="file" accept=".json,application/json" hidden></div></fieldset></div></dialog>
 <div id="toast" role="status" hidden><span id="tTxt"></span><button id="undo" type="button" style="border-color:currentColor">Undo</button></div>
 
@@ -147,9 +166,10 @@ textarea{resize:vertical;min-height:76px}#f_body{min-height:290px}
 // Standalone version: entries are saved in this browser with localStorage
 {
 const KEY='speculative-tracker',subs=[];
-const read=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
+let mem=null;try{localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test')}catch(e){mem={};addEventListener('load',()=>{const p=document.createElement('p');p.className='small';p.style.cssText='margin:0;padding:10px max(5vw,16px)';p.textContent='Preview only. Entries are not saved here.';document.body.prepend(p)})}
+const read=()=>mem||JSON.parse(localStorage.getItem(KEY)||'{}');
 const fire=()=>{const all=read();subs.forEach(f=>f({metadata:{fromCache:false},docs:Object.entries(all).map(([id,v])=>({id,exists:true,data:()=>v}))}))};
-const write=fn=>{const all=read();fn(all);localStorage.setItem(KEY,JSON.stringify(all));fire()};
+const write=fn=>{const all=read();fn(all);mem?mem=all:localStorage.setItem(KEY,JSON.stringify(all));fire()};
 const id=p=>p.split('/')[1];
 const db={doc:p=>({set:async d=>write(a=>{a[id(p)]=d}),update:async d=>write(a=>{if(!a[id(p)])throw Error('missing');Object.assign(a[id(p)],d)}),delete:async()=>write(a=>{delete a[id(p)]})}),
 collection:()=>({onSnapshot(f,bad){subs.push(f);try{fire()}catch(e){bad(e)}}})};
@@ -178,6 +198,23 @@ function next(r){const t=today(),h=hold();
  if(r.stage==='Sent'){if(!r.sent)return['Add the date you sent it',t];if(!r.followed)return['Phone to follow up, by '+fmt(plus(ring(r.sent),7)),ring(r.sent)];return['If it stays quiet, ask for feedback or a referral, then close',plus(r.followed,14)]}
  if(r.stage==='Talking')return[r.step||'Agree a next step',r.stepDate||(r.step?'':t)];
  return[r.outcome||'Closed, no reply',''];}
+// Daily check-in: {date: {m: 1 to 5, w: [reasons], n: note, done: tasks finished}}
+const WK='speculative-tracker-mood',MOOD=['','Rough','Low','Okay','Good','Great'],CAP=[99,0,1,2,3,3],TINT=['','#d99a80','#e3bd94','#edd48a','#b9d3a5','#7fc0a8'],MOUTH=['','M17 36Q26 25 35 36','M18 34Q26 29 34 34','M18 33H34','M17 30Q26 38 35 30','M15 29Q26 44 37 29Z'];
+const SAY=['','Take today off if you can. Anything without a fixed date can wait.',"One small task is plenty today. Skipping it is fine too.",'Two tasks today, then stop.','Up to three tasks today, so you have energy left for tomorrow.','Good day for a pitch you have been putting off. Still stop at three.'];
+const WHY={'A rejection':"A no to an unadvertised pitch often means there's no opening right now. It isn't a verdict on you.",'No replies':'Most speculative pitches go unanswered, even good ones. Silence says very little about you.','Too much to do':"Pause adding new organisations until this batch is finished. The list will wait.",'Money worries':'Citizens Advice can talk through your options for free, if you are in the UK.','Comparing myself':"People mostly post their good news. A day away from LinkedIn won't cost you anything.",'Tired':'Pick a time to stop tonight and leave phone calls for another day.'};
+const wOK=o=>{const r={};if(o&&typeof o==='object')for(const[k,v]of Object.entries(o))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v)r[k]={m:MOOD[v.m]?+v.m:0,w:Array.isArray(v.w)?v.w.filter(x=>WHY[x]):[],n:String(v.n??'').slice(0,2000),done:Math.max(0,+v.done||0)};return r};
+let wmem={};const well=()=>{try{return wOK(JSON.parse(localStorage.getItem(WK)||'{}'))}catch(e){return wmem}},wsave=o=>{wmem=o;try{localStorage.setItem(WK,JSON.stringify(o))}catch(e){}};
+const now=()=>well()[today()]||{m:0,w:[],n:'',done:0},setW=p=>{const o=well(),t=today();o[t]={...now(),...p};wsave(o)};
+const face=m=>`<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="${TINT[m]}"/><circle cx="18" cy="21" r="2.6" fill="#1a2e22"/><circle cx="34" cy="21" r="2.6" fill="#1a2e22"/><path d="${MOUTH[m]}" fill="${m===5?'#1a2e22':'none'}" stroke="#1a2e22" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+let pick='',all4='';
+function moods(){const o=well(),t=today(),w=now();
+ html($('faces'),[1,2,3,4,5].map(m=>`<button type="button" data-m="${m}" aria-pressed="${w.m===m}">${face(m)}${MOOD[m]}</button>`).join(''));
+ $('after').hidden=!w.m;$('say').textContent=SAY[w.m];html($('why'),Object.keys(WHY).map(k=>`<button type="button" data-w="${esc(k)}" aria-pressed="${w.w.includes(k)}">${esc(k)}</button>`).join(''));
+ html($('tips2'),w.w.map(k=>`<li>${esc(WHY[k])}</li>`).join(''));$('tips2').hidden=!w.w.length;if(document.activeElement!==$('moodNote'))$('moodNote').value=w.n;
+ const ds=Array.from({length:14},(_,i)=>plus(t,i-13));if(!o[pick]?.m)pick='';
+ html($('days'),ds.map(d=>{const m=o[d]?.m,l=day(d).toLocaleDateString('en-GB',{weekday:'short'});return`<button type="button" data-d="${d}" ${m?'':'disabled'} aria-pressed="${pick===d}" aria-label="${fmt(d)}: ${m?MOOD[m]:'no check-in'}">${m?face(m):'<i></i>'}${d===t?'Today':l}</button>`}).join(''));
+ const p=o[pick];$('dayTxt').textContent=p?`${fmt(pick)}: ${MOOD[p.m]}.${p.w.length?' '+p.w.join(', ')+'.':''}${p.n?' '+p.n:''}`:ds.some(d=>o[d]?.m)?'Tap a day to look back. Gaps are fine.':'Your check-ins will appear here. Gaps are fine.';$('dayDel').hidden=!p;
+ $('heavy').hidden=ds.slice(-7).filter(d=>[1,2].includes(o[d]?.m)).length<3}
 // One-tap action for each row: [label, fields to change] or [label, null, 'guide' | 'open']
 function act(r){const t=today();
  if(r.stage==='Shortlist')return r.novac?['Start research',{stage:'Research'}]:['No advert, go on',{novac:true}];
@@ -190,7 +227,7 @@ function change(id,patch,from){const r=rows[id];if(!r)return;const p={...patch};
  if(p.stage==='Sent'&&!r.sent)p.sent=today();if(p.stage&&ST.indexOf(p.stage)<3&&r.sent){p.sent='';p.followed=''}
  const old={};for(const k in p)old[k]=r[k]??'';const a=from||chip(id)?.getBoundingClientRect();put(id,p);const c=chip(id);
  if(c&&a&&p.stage&&!still.matches){const b=c.getBoundingClientRect();c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});c.closest('.st').querySelector('b').animate([{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:420,delay:260})}
- const n=rows[id];toast(p.stage==='Sent'?`Pitch to ${n.name} sent. Phone them from ${fmt(ring(n.sent))}.`:p.stage?`${n.name} moved to ${p.stage}.`:p.followed?'Follow-up logged.':'Ticked off.',()=>put(id,old))}
+ const n=rows[id];setW({done:now().done+1});draw();toast(p.stage==='Sent'?`Pitch to ${n.name} sent. Phone them from ${fmt(ring(n.sent))}.`:p.stage?`${n.name} moved to ${p.stage}.`:p.followed?'Follow-up logged.':'Ticked off.',()=>{setW({done:Math.max(0,now().done-1)});put(id,old)})}
 // Only touch the page when something changed, so a save never interrupts a tap or drag
 const html=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
 function draw(){
@@ -204,7 +241,10 @@ function draw(){
  const vis=all.filter(r=>(stage?r.stage===stage:r.stage!=='Closed')&&(!tr||r.track===tr)&&(!q||[r.name,r.contact,r.notes,r.hook].join(' ').toLowerCase().includes(q))).map(r=>[r,...next(r)]).sort((a,b)=>(a[2]||'9').localeCompare(b[2]||'9')||ST.indexOf(b[0].stage)-ST.indexOf(a[0].stage)||a[0].name.localeCompare(b[0].name));
  $('ttl').textContent=stage||'Do next';
  const f=document.activeElement?.dataset?.id,fa=document.activeElement?.dataset?.a;
- html($('list'),vis.map(([r,n,d])=>`<li><button type="button" class="r" data-id="${esc(r.id)}"><span><strong>${esc(r.name)}</strong><span class="small">${esc([r.track,r.contact].filter(Boolean).join(', '))}</span></span><span>${esc(n)}</span><span class="due ${d&&d<=t?'now':''}">${d?(d<t?'Since '+fmt(d):d===t?'Today':fmt(d)):esc(r.stage)}</span></button><button type="button" class="act" data-a="${esc(r.id)}" aria-label="${esc(act(r)[0]+': '+r.name)}">${esc(act(r)[0])}</button></li>`).join(''));
+ // Show only as much as today's check-in allows, but never hide a call or interview due by tomorrow
+ const w=now(),lim=w.m&&!stage&&!q&&!tr&&all4!==t?Math.max(0,CAP[w.m]-w.done):1e9;let left=lim;const shown=vis.filter(([r,n,d])=>r.stage==='Talking'&&d&&d<=plus(t,1)||left-->0),hid=vis.length-shown.length;
+ $('calm').hidden=!hid;$('calm').firstElementChild.textContent=w.m===1?(shown.length?'Only fixed dates are showing today. The rest can wait.':'Nothing you need to do here today.'):lim?"That's enough for today. The rest can wait.":"You've done enough for today. Time to stop.";$('showAll').textContent=`Show ${hid} more`;
+ moods();html($('list'),shown.map(([r,n,d])=>`<li><button type="button" class="r" data-id="${esc(r.id)}"><span><strong>${esc(r.name)}</strong><span class="small">${esc([r.track,r.contact].filter(Boolean).join(', '))}</span></span><span>${esc(n)}</span><span class="due ${d&&d<=t?'now':''}">${d?(d<t?'Since '+fmt(d):d===t?'Today':fmt(d)):esc(r.stage)}</span></button><button type="button" class="act" data-a="${esc(r.id)}" aria-label="${esc(act(r)[0]+': '+r.name)}">${esc(act(r)[0])}</button></li>`).join(''));
  if(f||fa)[...$('list').querySelectorAll('button')].find(b=>f?b.dataset.id===f:b.dataset.a===fa)?.focus();
  $('empty').hidden=vis.length>0;
  if(!vis.length)$('empty').innerHTML=!ready?`<p>${err?'Your list could not be opened.':'Opening your list…'}</p>`:!all.length?`<h2>Start with one organisation</h2><p>Add a team whose work you already like. You'll then get prompts for what to research, a place to draft the email, and a date to follow up.</p><p>Choose one track for each. A pitch for both research and business development can look unfocused.</p>`:`<p>${q||tr?'Nothing matches that search.':stage?'Nothing at this stage.':'Nothing open. Add your next organisation above.'}</p>`;
@@ -236,6 +276,12 @@ $('line').addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g){if(Math
 addEventListener('pointerup',e=>{if(!drag)return;const{id,g}=drag,o=g&&over(e),box=g?.getBoundingClientRect();drop();if(o&&rows[id]&&rows[id].stage!==o.dataset.st)change(id,{stage:o.dataset.st},box)});
 addEventListener('pointercancel',drop);addEventListener('keydown',e=>{if(e.key==='Escape')drop()});
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.id)return show(b.dataset.id);const id=b.dataset.a,[,p,w]=act(rows[id]);p?change(id,p):w==='guide'?guide(id):show(id)};
+$('faces').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;all4='';setW({m:now().m===m?0:m});draw();$('faces').querySelector(`[data-m="${m}"]`).focus()};
+$('why').onclick=e=>{const k=e.target.dataset?.w;if(!k)return;const w=now().w;setW({w:w.includes(k)?w.filter(x=>x!==k):[...w,k]});moods();[...$('why').children].find(b=>b.dataset.w===k).focus()};
+$('moodNote').oninput=e=>{setW({n:e.target.value});if(pick===today())moods()};$('showAll').onclick=()=>{all4=today();draw()};
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){pick=pick===b.dataset.d?'':b.dataset.d;moods()}};
+$('dayDel').onclick=()=>{const o=well(),d=pick,x=o[d];delete o[d];wsave(o);$('moodNote').blur();draw();toast('Check-in deleted.',()=>{const o=well();o[d]=x;wsave(o);draw()})};
+addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});addEventListener('storage',e=>{if(e.key===WK)draw()});
 $('find').oninput=$('fTrack').onchange=draw;
 $('add').onsubmit=async e=>{e.preventDefault();const name=$('qName').value.trim();if(!name||!ready)return;
  if(Object.values(rows).some(r=>r.name.toLowerCase()===name.toLowerCase())){err=name+' is already on your list.';draw();return}
@@ -252,13 +298,14 @@ const me=()=>{let o={};try{o=JSON.parse(localStorage.getItem(MK))||{}}catch(e){}
 const leads=()=>{const l=new Set([...me().projects.split('\n').map(x=>x.trim()),...Object.values(rows).map(r=>r.lead)].filter(x=>x&&x!=='Something else'));html($('f_lead'),['<option value="">Choose one project</option>',...[...l,'Something else'].map(x=>`<option value="${esc(x)}">${esc(x)}</option>`)].join(''))};
 $('meBtn').onclick=()=>{const u=me();MF.forEach(k=>$('u_'+k).value=u[k]);$('me').showModal()};$('meX').onclick=()=>$('me').close();
 MF.forEach(k=>$('u_'+k).oninput=()=>{try{localStorage.setItem(MK,JSON.stringify(Object.fromEntries(MF.map(f=>[f,$('u_'+f).value]))))}catch(e){toast('This browser is blocking saved data.')}});
-$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'speculative-tracker',me:me(),companies:rows},null,1)],{type:'application/json'}));a.download='application-tracker-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'speculative-tracker',me:me(),mood:well(),companies:rows},null,1)],{type:'application/json'}));a.download='application-tracker-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
 $('rsB').onclick=()=>$('rs').click();
 $('rs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=JSON.parse(await f.text());if(b.app!=='speculative-tracker')throw 0;let n=0;
  for(const[id,x]of Object.entries(b.companies||{})){if(!/^[a-z0-9]+$/.test(id)||!x?.name)continue;const r={id};[...F,'added'].forEach(k=>{if(x[k]!=null)r[k]=String(x[k])});['sent','followed','stepDate'].forEach(k=>{if(r[k]&&!/^\d{4}-\d\d-\d\d$/.test(r[k]))r[k]=''});Object.keys(MAN).forEach(k=>r[k]=!!x[k]);if(!ST.includes(r.stage))r.stage='Shortlist';await db.doc('companies/'+id).set(r);n++}
+ if(b.mood){wsave({...well(),...wOK(b.mood)});draw()}
  if(b.me){localStorage.setItem(MK,JSON.stringify(Object.fromEntries(MF.map(k=>[k,String(b.me[k]??'')]))));const u=me();MF.forEach(k=>$('u_'+k).value=u[k])}toast(`Restored ${n} ${n===1?'organisation':'organisations'}.`)}catch(x){toast("That file isn't a backup from this tracker.")}};
 const compose=r=>{const u=me(),ux=r.track==='User research',g=(k,t)=>(r[k]||'').trim()||'['+t+']',dot=s=>/[.!?\]]$/.test(s)?s:s+'.';
- const body=`Dear ${(r.contact||'').trim().split(/\s+/)[0]||'[name]'},\n\n${dot(g('hook',"something specific they're working on, and why it matters to you"))}\n\n${dot((ux?u.ux:u.bd).trim()||'[one sentence about you]')} ${dot(g('gain',"what they'd gain from you"))}\n\n${dot(g('proof','one or two sentences of proof'+(r.lead?' from '+r.lead:'')))}\n\nWould you be open to a 15-minute chat about where I could be useful to ${r.name}? I'm free [two or three days or times] and happy to fit around you.\n\nMy CV is attached${u.link.trim()?', and you can see my work at '+u.link.trim().replace(/^https?:\/\//,''):''}.\n\nKind regards,\n${u.name.trim()||'[your name]'}`;
+ const body=`Dear ${(r.contact||'').trim().split(/\s+/)[0]||'[name]'},\n\n${dot(g('hook',"something specific they're working on, and why it matters to you"))}\n\n${dot((ux?u.ux:u.bd).trim()||'[one sentence about you]')} ${dot(g('gain',"what they'd gain from you"))}\n\n${dot(g('proof','one or two sentences of proof'+(r.lead&&r.lead!=='Something else'?' from '+r.lead:'')))}\n\nWould you be open to a 15-minute chat about where I could be useful to ${r.name}? I'm free [two or three days or times] and happy to fit around you.\n\nMy CV is attached${u.link.trim()?', and you can see my work at '+u.link.trim().replace(/^https?:\/\//,''):''}.\n\nKind regards,\n${u.name.trim()||'[your name]'}`;
  return{subject:`${ux?'User researcher':'Business development'} interested in opportunities at ${r.name}`,body}};
 const fill=id=>{const r=rows[id],old={subject:r.subject||'',body:r.body||''};put(id,compose(r));if(open===id)panel(true);toast(old.body?'Draft replaced.':'Draft added. Fill any [gaps].',old.body?()=>{put(id,old);if(open===id)panel(true)}:null)};$('build').onclick=()=>fill(open);
 const opts=k=>[...$('f_'+k).options].filter(o=>o.value).map(o=>o.value);
