@@ -2,8 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Speculative application tracker</title>
-<meta name="claude:search" content="A personal job search tracker for speculative applications. Add organisations to a shortlist, research them, draft a short pitch email with live checks, log when it was sent and see when to follow up. Drag organisations between stages on a train line, tick off the next task with one tap, or answer guided questions while the email builds itself. A daily mood check-in limits how many tasks show, to prevent burnout, and a news section sums up the job market for user research, business development and psychology. A read-later list keeps bookmarks. Dark green and cream. Also a job application CRM or outreach pipeline.">
+<title>Job search tracker</title>
+<meta name="claude:search" content="A personal job search tracker with five tabs. Today has a mood check-in that limits the to-do list and shows deadlines. Pitches tracks speculative applications on a train line. Jobs tracks advertised roles and closing dates. Stories holds interview examples with practice questions. Reading has job market news and saved links. Dark green and cream.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 <style>
@@ -47,10 +47,11 @@ header h1{font-size:clamp(32px,5vw,46px)}
 .st::before{left:17px!important;right:auto!important;width:6px;top:0;bottom:0;height:auto}.st:first-child::before{top:22px}.st:last-child::before{bottom:auto;height:22px}.chips{margin:2px 0 0;min-height:40px}}
 </style>
 <header class="band"><div class="in">
-<div class="top"><div><h1>Speculative applications</h1><p id="when"></p></div>
+<div class="hrow"><h1>Job search</h1><button id="meBtn" type="button">Your details</button></div><div class="top" data-v="today pitches"><div><p id="when" data-v="today pitches"></p></div>
 <dl class="nums"><div><dt>in play, aim for 8 to 10</dt><dd id="nOpen">0</dd></div><div><dt>pitches sent</dt><dd id="nSent">0</dd></div><div><dt>got a reply</dt><dd id="nRep">0</dd></div></dl></div>
-<div id="line" role="group" aria-label="Stages"></div><p id="hint" hidden>Drag an organisation to another stage, or tap it to open. On a keyboard, use the left and right arrows.</p>
+<div data-v="pitches"><div id="line" role="group" aria-label="Stages"></div><p id="hint" hidden>Drag an organisation to another stage, or tap it to open. On a keyboard, use the left and right arrows.</p></div>
 </div></header>
+<nav aria-label="Sections"><div class="in" id="tabs"><a href="#today">Today</a><a href="#pitches">Pitches</a><a href="#jobs">Jobs</a><a href="#stories">Stories</a><a href="#reading">Reading</a></div></nav>
 
 <style>
 .mood{background:light-dark(#dfe9dc,#18261d)}.mood .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;align-items:start}.mood h2{font-size:26px}.mood p{margin:0;max-width:60ch}
@@ -63,7 +64,7 @@ header h1{font-size:clamp(32px,5vw,46px)}
 #calm{border-radius:12px;background:var(--card);border:1px solid var(--line);padding:18px;margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}#calm p{margin:0;flex:1 1 260px}
 @media(max-width:760px){.mood .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band mood" aria-labelledby="moodH"><div class="in">
+<section data-v="today" class="band mood" aria-labelledby="moodH"><div class="in">
 <div><h2 id="moodH">How are you feeling today?</h2><div class="faces" id="faces" role="group" aria-labelledby="moodH"></div>
 <div id="after" hidden><p id="say" role="status"></p><p>Is anything weighing on you? <span class="small">Optional</span></p><div class="why" id="why" role="group" aria-label="What is weighing on you"></div><ul id="tips2"></ul>
 <label>A note to yourself<textarea id="moodNote" maxlength="2000" placeholder="Anything you want to get out of your head"></textarea></label></div></div>
@@ -86,15 +87,36 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>select,labe
 #msg{color:var(--bad);font-weight:600}
 @media(max-width:640px){#add,#list li,#list .r{grid-template-columns:minmax(0,1fr)}#list li{gap:0;padding:0 14px 14px}#list .r{padding:14px 0}.due{justify-self:start}.tools,.tools>*{width:100%!important}}
 </style>
-<main class="band"><div class="in">
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);padding:0 max(5vw,16px);border-top:1px solid #4c6c5b}nav .in{display:flex;gap:6px}nav a{color:#f8f4e9;text-decoration:none;font-weight:600;min-height:52px;display:flex;align-items:center;justify-content:center;padding:0 16px;border-bottom:4px solid transparent}nav a:first-child{margin-left:-16px}nav a:hover{text-decoration:underline}nav [aria-current]{border-color:#edc04f;color:#edc04f}
+header{padding-bottom:26px!important}.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.hrow button{border-color:#f8f4e988}header .top{align-items:start;margin-top:10px}
+@media(max-width:640px){nav{padding:0}nav .in{gap:0}nav a{flex:1 1 auto;padding:0 4px;font-size:15px}nav a:first-child{margin:0}}
+.rows{list-style:none;margin:14px 0 0;padding:0}.rows>li{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 20px;align-items:center;overflow-wrap:anywhere}.rows h3{margin:0;font-size:18px;line-height:1.35}.rows p{margin:4px 0 0;white-space:pre-line}
+.top2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.top2 h2{font-size:30px}.lead{margin:8px 0 0;max-width:62ch}
+.soon{background:var(--card);border-bottom:1px solid var(--line);padding-block:24px}.soon h2{font-size:22px}.soon .rows>li{padding:12px 0}
+@media(max-width:700px){.rows>li{grid-template-columns:minmax(0,1fr)}.rows .due{justify-self:start}}
+</style>
+<section class="band soon" id="soon" hidden aria-labelledby="soonH"><div class="in"><h2 id="soonH">Coming up in Jobs</h2><p id="soonTxt" style="margin:6px 0 0" hidden></p><ul class="rows" id="soonList"></ul></div></section>
+<main class="band" data-v="today pitches"><div class="in">
 <form id="add"><label>Organisation<input id="qName" required maxlength="120" autocomplete="off" placeholder="A team you'd like to work with"></label>
 <label>Pitch as<select id="qTrack"><option>User research</option><option>Business development</option><option>Psychology</option></select></label>
 <button class="go" id="qGo" disabled>Add to shortlist</button></form>
 <p id="msg" role="status" hidden></p>
-<div class="bar"><h2 id="ttl">Do next</h2><div class="tools"><input id="find" type="search" placeholder="Search" aria-label="Search organisations"><select id="fTrack" aria-label="Filter by track"><option value="">All tracks</option><option>User research</option><option>Business development</option><option>Psychology</option></select><button id="csv" type="button">Copy as table</button><button id="meBtn" type="button">Your details</button></div></div>
+<div class="bar"><h2 id="ttl">Do next</h2><div class="tools" data-v="pitches"><input id="find" type="search" placeholder="Search" aria-label="Search organisations"><select id="fTrack" aria-label="Filter by track"><option value="">All tracks</option><option>User research</option><option>Business development</option><option>Psychology</option></select><button id="csv" type="button">Copy as table</button></div></div>
 <ul id="list"></ul><div id="calm" hidden><p></p><button type="button" id="showAll"></button></div><div id="empty" class="empty"><p>Opening your list…</p></div>
 </div></main>
 
+<section class="band" data-v="jobs" aria-labelledby="jobsH"><div class="in"><div class="top2"><h2 id="jobsH">Advertised jobs</h2><button type="button" class="go" id="jAdd">Add a job</button></div><p class="lead">Roles you've found advertised, with the nearest deadline first.</p>
+<div class="top2" style="margin-top:20px" id="jBar"><div class="nt" style="margin:0" id="jTabs" role="group" aria-label="Filter jobs"></div><input id="jFind" type="search" placeholder="Search jobs" aria-label="Search jobs" style="width:220px;max-width:100%"></div><ul class="rows" id="jList"></ul></div></section>
+<style>
+.story{border-top:1px solid var(--line)}.story summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:18px;overflow-wrap:anywhere}.story summary .small{display:block;font-weight:400;margin:2px 0 0 18px}.sbody{padding:0 0 22px 18px;display:grid;gap:12px;max-width:72ch;overflow-wrap:anywhere}.sbody h4{margin:0;font-size:15px;color:var(--teal)}.sbody p{margin:2px 0 0;white-space:pre-wrap}
+.prac{background:#edc04f;color:#1a2e22;border-radius:12px;padding:24px;margin:24px 0;display:grid;gap:14px}.prac h3{margin:0;font-size:15px}.prac .q{font:600 clamp(21px,3vw,27px)/1.3 Fraunces,Georgia,serif;margin:0}.prac button{border-color:#1a2e22}.prac p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.prac button:focus-visible{outline-color:#1a2e22}
+#edF{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#edF .w{grid-column:1/-1}#edF fieldset{display:block}#edF legend{font:600 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 0 8px}
+@media(max-width:480px){#edF{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" data-v="stories" aria-labelledby="stH"><div class="in"><div class="top2"><h2 id="stH">Story bank</h2><button type="button" class="go" id="sAdd">Add a story</button></div><p class="lead">Your best examples, ready to reuse in pitches, applications and interviews.</p>
+<div class="prac"><h3>Practise out loud</h3><p class="q" id="pQ" aria-live="polite"></p><div class="row"><button type="button" id="pShow">Show a story that fits</button><button type="button" id="pNext">Another question</button></div><p id="pA" hidden></p></div>
+<div class="nt" id="sTabs" role="group" aria-label="Filter stories by skill"></div><p class="small" id="sGap" style="margin:14px 0"></p><div id="sList"></div></div></section>
 <style>
 .news{background:var(--card);border-top:1px solid var(--line)}.news h2{font-size:26px}.news h3{font:600 20px/1.3 Fraunces,Georgia,serif;margin:30px 0 4px}
 .nt a{min-height:44px;display:flex;align-items:center;margin-right:14px;font-weight:600}.nt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.nt button{font-size:15px;padding:6px 14px}.nt [aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
@@ -102,7 +124,7 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>select,labe
 #heads{list-style:none;margin:8px 0 0;padding:0}#heads li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}#heads a{font-weight:600}
 @media(max-width:760px){#know{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band news" aria-labelledby="newsH"><div class="in"><h2 id="newsH">Job market news</h2>
+<section data-v="reading" class="band news" aria-labelledby="newsH"><div class="in"><h2 id="newsH">Job market news</h2>
 <div id="nQuiet" hidden><p>News is tucked away while you're having a harder day. You won't miss anything by skipping it.</p><button type="button" id="nShow">Show it anyway</button></div>
 <div id="nBody"><div class="nt" id="nTabs" role="group" aria-label="Filter news"></div><h3>Worth knowing</h3><p class="small" id="nAge" style="margin:0 0 12px"></p><div id="know"></div>
 <div id="psy" hidden><h3>Where psychology jobs are advertised</h3><p style="margin:0 0 10px;max-width:64ch">NHS services mostly hire through formal adverts. Speculative pitches tend to suit charities, private clinics and university research groups better.</p><div class="nt" style="margin:0"><a href="https://www.jobs.nhs.uk/">NHS Jobs</a><a href="https://www.jobs.ac.uk/">jobs.ac.uk, for research assistants</a><a href="https://www.civilservicejobs.service.gov.uk/">Civil Service Jobs</a><a href="https://www.charityjob.co.uk/">CharityJob</a></div></div>
@@ -115,7 +137,7 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>select,labe
 .lb{display:flex;gap:8px;flex-wrap:wrap}.lb button{font-size:15px;padding:6px 14px}.sv{margin-top:10px;font-size:15px;padding:6px 14px}
 @media(max-width:700px){#lForm,#lList li{grid-template-columns:minmax(0,1fr)}#lForm .wide{grid-column:auto}#lFind{width:100%}}
 </style>
-<section class="band later" aria-labelledby="lH"><div class="in"><h2 id="lH">Read later</h2><p>Save articles, company pages and anything else worth coming back to.</p>
+<section data-v="reading" class="band later" aria-labelledby="lH"><div class="in"><h2 id="lH">Read later</h2><p>Save articles, company pages and anything else worth coming back to.</p>
 <form id="lForm" novalidate><label>Web address<input id="lUrl" inputmode="url" autocapitalize="off" autocomplete="off" maxlength="2000" placeholder="Paste a link"></label><label>Title (optional)<input id="lTitle" maxlength="200" autocomplete="off"></label>
 <label>Topic<select id="lTag"><option>Company to pitch</option><option>User research</option><option>Business development</option><option>Psychology</option><option selected>Other</option></select></label>
 <label class="wide">Why you saved it (optional)<input id="lNote" maxlength="500" autocomplete="off"></label><div class="kbtn"><button class="go" id="lSave">Save link</button><button type="button" id="lCancel" hidden>Cancel</button></div></form><p id="lErr" role="alert" hidden></p>
@@ -124,7 +146,7 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>select,labe
 .tips{background:light-dark(#dfe9dc,#18261d)}.tips .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.tips h2{font-size:24px}.tips ul{padding-left:20px;margin:12px 0 0}.tips li{margin-bottom:7px}
 @media(max-width:640px){.tips .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band tips"><div class="in">
+<section data-v="pitches" class="band tips"><div class="in">
 <div><h2>Where to find the next one</h2><ul><li>Small research agencies, service design studios and social enterprises</li><li>University careers service and alumni contacts</li><li>People you've met at events and careers fairs</li><li>Organisations you've already worked with or interviewed at</li></ul></div>
 <div><h2>When it's a good moment to write</h2><ul><li>They're expanding, or have just won new work</li><li>They're restructuring</li><li>You've recently met someone who works there</li><li>You can see a gap your skills would fill</li></ul></div>
 <p class="small" style="grid-column:1/-1;margin:0">Approach adapted from <a href="https://www.prospects.ac.uk/careers-advice/applying-for-jobs/how-to-write-a-speculative-job-application/">Prospects' guide to speculative applications</a>. The 8 to 10 target, word count and January start date are extra suggestions, not from the guide. Everything you enter stays in this browser.</p>
@@ -167,7 +189,7 @@ textarea{resize:vertical;min-height:76px}#f_body{min-height:290px}
 <label>Lead with<select id="f_lead"><option value="">Choose one project</option><option>Something else</option></select></label>
 <label class="w">Something specific they're working on<textarea id="f_hook" placeholder="Your recent project on… caught my attention because…"></textarea></label>
 <label class="w">What they'd gain from you<textarea id="f_gain" placeholder="I could help you…"></textarea></label>
-<label class="w">Your proof, in a sentence or two<textarea id="f_proof" placeholder="What you did on that project, and what came of it"></textarea></label></fieldset>
+<label class="w">Your proof, in a sentence or two<textarea id="f_proof" placeholder="What you did on that project, and what came of it"></textarea></label><label class="w" id="stWrap">Or use one from your story bank<select id="f_story"></select></label></fieldset>
 <fieldset><legend>Pitch email</legend>
 <div class="w row"><button type="button" id="build">Draft from my notes</button><button type="button" id="cSub">Copy subject</button><button type="button" id="cBody">Copy email</button></div>
 <label class="w">Subject<input id="f_subject"></label><label class="w">Email<textarea id="f_body"></textarea></label><ul class="w" id="tests"></ul></fieldset>
@@ -184,8 +206,9 @@ textarea{resize:vertical;min-height:76px}#f_body{min-height:290px}
 <label class="w">About you, for business development<textarea id="u_bd" placeholder="I work in business development, and…"></textarea></label>
 <label class="w">About you, for psychology<textarea id="u_ps" placeholder="I'm a psychology graduate with…"></textarea></label>
 <label class="w">Projects you can lead with, one per line<textarea id="u_projects"></textarea></label></fieldset>
-<fieldset><legend>Back up or move to another device</legend><p class="w small" style="margin:0">Download a backup here, then restore it in another browser. It includes your saved links, mood check-ins and notes, so keep it somewhere private. Restoring adds to your list and replaces matching entries.</p>
+<fieldset><legend>Back up or move to another device</legend><p class="w small" style="margin:0">Download a backup here, then restore it in another browser. It includes your jobs, stories, saved links, mood check-ins and notes, so keep it somewhere private. Restoring adds to your list and replaces matching entries.</p>
 <div class="w row"><button type="button" id="bk">Download backup</button><button type="button" id="rsB">Restore backup</button><input id="rs" type="file" accept=".json,application/json" hidden></div></fieldset></div></dialog>
+<dialog id="ed" aria-labelledby="edH"><div class="hd"><h2 id="edH"></h2><button type="button" id="edX">Cancel</button></div><div class="body"><form id="edF" novalidate></form><p id="edErr" role="alert" style="color:var(--bad);font-weight:600;margin:0" hidden></p><button type="submit" form="edF" class="go">Save</button></div></dialog>
 <div id="toast" role="status" hidden><span id="tTxt"></span><button id="undo" type="button" style="border-color:currentColor">Undo</button></div>
 
 <script>
@@ -278,8 +301,65 @@ $('lList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=s
  if(lEdit===u)lreset();lput(b.dataset.l==='r'?a.map(y=>y.u===u?{...y,r:!y.r}:y):a.filter(y=>y.u!==u));moods();toast(b.dataset.l==='x'?'Link deleted.':x.r?'Moved back to your list.':'Marked as read.',()=>{const c=saved(),i=a.findIndex(y=>y.u===u);if(c.some(y=>y.u===u))lput(c.map(y=>y.u===u?x:y));else{c.splice(i,0,x);lput(c)}moods()})};
 const has2=u=>saved().some(x=>x.u===web(u)),svb=(u,t,k)=>`<button type="button" class="sv" data-sv="${esc(u)}" data-tt="${esc(t)}" data-k="${k}" ${has2(u)?'disabled':''} aria-label="Read later: ${esc(t)}">${has2(u)?'Saved':'Read later'}</button>`;
 $('nBody').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b||has2(b.dataset.sv))return;const u=web(b.dataset.sv),g={r:'User research',b:'Business development',p:'Psychology'}[b.dataset.k]||'Other';lput([{u,t:b.dataset.tt,n:'',g,d:today(),r:false},...saved()]);moods();toast('Saved to Read later.',()=>{lput(saved().filter(x=>x.u!==u));moods()})});
+// Shared helpers for advertised jobs and stories
+const box=(key,clean)=>{let mem=[];return[()=>{try{return clean(JSON.parse(localStorage.getItem(key)||'[]'))}catch(e){return mem}},a=>{mem=a;try{localStorage.setItem(key,JSON.stringify(a))}catch(e){toast('This browser could not save that.')}}]};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),str=(v,n=4000)=>String(v??'').trim().slice(0,n),dat=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:'';
+const byId=(a,f)=>{const ids=new Set();return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').map(x=>{const id=/^[a-z0-9]{3,40}$/.test(x.id)?x.id:nid();if(ids.has(id))return null;ids.add(id);return{id,...f(x)}}).filter(x=>x&&x.t)};
+const JS=['Saved','Applying','Applied','Interview','Offer','Closed'],JT=['User research','Business development','Psychology','Other'],JK='speculative-tracker-jobs',SK='speculative-tracker-stories';
+const SKILL={Research:['Tell me about a piece of research you are proud of.','How do you decide which research method to use?'],'Working with people':['Tell me about a time you worked with people very different from you.','Describe how you built trust with someone who was wary.'],Teamwork:['Tell me about a time you helped a team work better.','Describe a disagreement in a team and what you did.'],Persuasion:['Tell me about a time you changed someone\'s mind.','How have you won support for an idea?'],'Problem solving':['Describe a difficult problem and how you worked through it.','Tell me about a time you spotted something others had missed.'],Organising:['Tell me about a project you planned from start to finish.','How do you manage several deadlines at once?'],Data:['Tell me about a time you used numbers to make a decision.','How have you explained data to someone who was not a specialist?'],Resilience:['Tell me about something that did not go to plan.','Describe feedback that was hard to hear, and what you did next.']};
+const [jobs,jput]=box(JK,a=>byId(a,x=>({t:str(x.t,160),co:str(x.co,160),u:web(x.u),g:JT.includes(x.g)?x.g:'Other',c:dat(x.c),s:JS.includes(x.s)?x.s:'Saved',a:dat(x.a),k:dat(x.k),n:str(x.n)})));
+const [stories,sput]=box(SK,a=>byId(a,x=>({t:str(x.t,160),w:(Array.isArray(x.w)?x.w:[]).filter(k=>Object.hasOwn(SKILL,k)),si:str(x.si),d:str(x.d),r:str(x.r),sh:str(x.sh,1000)})));
+const open2=j=>j.s==='Saved'||j.s==='Applying',late=j=>open2(j)&&j.c&&j.c<today();
+const jdate=j=>open2(j)?j.c:j.s==='Interview'||j.s==='Applied'||j.s==='Offer'?j.k:'';
+const when=d=>{const n=Math.round((day(d)-day(today()))/864e5);return n===0?'today':n===1?'tomorrow':n>1&&n<7?`in ${n} days`:fmt(d)};
+const badge=j=>{const d=jdate(j);return open2(j)?(!d?'No deadline added':late(j)?'Closed '+fmt(d):'Closes '+when(d)):d?(j.s==='Interview'?'Interview ':'Next step ')+(d<today()?fmt(d):when(d)):j.a&&j.s!=='Closed'?'Applied '+fmt(j.a):j.s};
+const JACT={Saved:['Start applying','Applying'],Applying:["I've applied",'Applied'],Applied:['Got an interview','Interview'],Interview:['Got an offer','Offer']};
+let jTab='now',sTab='',pq=null;
+const jrow=(j,full)=>{const d=jdate(j),hot=d&&!late(j)&&d<=plus(today(),3),a=!late(j)&&JACT[j.s],u=web(j.u);return`<li><div><h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(j.t)}</a>`:esc(j.t)}</h3><p class="small">${esc([j.co,j.g,j.s].filter(Boolean).join(', '))}</p>${full&&j.n?`<p>${esc(j.n)}</p>`:''}</div><span class="due ${hot?'now':''}">${esc(badge(j))}</span><div class="lb">${a?`<button type="button" data-j="go" data-i="${j.id}" aria-label="${esc(a[0]+': '+j.t)}">${a[0]}</button>`:''}<button type="button" data-j="ed" data-i="${j.id}" aria-label="Edit: ${esc(j.t)}">Edit</button>${full?`<button type="button" data-j="rm" data-i="${j.id}" aria-label="Delete: ${esc(j.t)}">Delete</button>`:''}</div></li>`};
+function jobsDraw(){const a=jobs(),t=today(),q=$('jFind').value.trim().toLowerCase(),done=j=>j.s==='Closed'||late(j),inT={now:j=>open2(j)&&!late(j),sent:j=>['Applied','Interview','Offer'].includes(j.s),done,all:()=>true};
+ html($('jTabs'),[['now','To apply'],['sent','Applied'],['done','Finished'],['all','All']].map(([k,v])=>`<button type="button" data-jt="${k}" aria-pressed="${jTab===k}">${v} (${a.filter(inT[k]).length})</button>`).join(''));$('jBar').hidden=!a.length;
+ const v=a.filter(j=>inT[jTab](j)&&(!q||[j.t,j.co,j.n,j.g].join(' ').toLowerCase().includes(q))).sort((x,y)=>done(x)-done(y)||(jdate(x)||'9').localeCompare(jdate(y)||'9'));
+ html($('jList'),v.map(j=>jrow(j,1)).join('')||`<li class="small">${a.length?(q?'No jobs match that search.':'Nothing here right now.'):'No jobs yet. Add one you have seen, with its closing date.'}</li>`);
+ // On harder days, only show what truly cannot wait
+ const low=[1,2].includes(now().m),end=plus(t,low?1:7),near=a.filter(j=>{const d=jdate(j);return d&&d>=t&&d<=end&&!done(j)}).sort((x,y)=>jdate(x).localeCompare(jdate(y)));
+ const more=low?a.filter(j=>{const d=jdate(j);return d>end&&d<=plus(t,7)&&!done(j)}).length:0;$('soonTxt').hidden=!more;$('soonTxt').textContent=`${near.length?'After that, ':'Nothing is due by tomorrow. '}${more} ${more===1?'date is':'dates are'} coming up within a week. You can look in Jobs when you feel up to it.`;
+ $('soon').hidden=tab!=='today'||!near.length&&!more;html($('soonList'),near.map(j=>jrow(j)).join(''))}
+const secs=x=>{const n=([x.si,x.d,x.r].join(' ').match(/\S+/g)||[]).length;return n?`${n} words, about ${n<35?'15 seconds':n<90?'30 to 40 seconds':n<130?'a minute':n<290?'two minutes':'more than two minutes'} out loud`:'Not written yet'};
+const gaps=x=>/\[[^\]]+\]/.test([x.si,x.d,x.r,x.sh].join(' '))||!x.si||!x.d||!x.r,short=x=>x.sh||[x.d,x.r].filter(Boolean).join(' ');
+function storyDraw(){const a=stories(),K=Object.keys(SKILL);if(sTab&&!a.some(x=>x.w.includes(sTab)))sTab='';
+ html($('sTabs'),a.length?[`<button type="button" data-s2="" aria-pressed="${!sTab}">All (${a.length})</button>`,...K.filter(k=>a.some(x=>x.w.includes(k))).map(k=>`<button type="button" data-s2="${k}" aria-pressed="${sTab===k}">${k} (${a.filter(x=>x.w.includes(k)).length})</button>`)].join(''):'');
+ const miss=K.filter(k=>!a.some(x=>x.w.includes(k)));$('sGap').textContent=!a.length?'':miss.length?'No story yet for: '+miss.join(', ')+'.':'You have a story for every skill.';
+ const opened=[...$('sList').querySelectorAll('details[open]')].map(x=>x.dataset.id);
+ html($('sList'),a.filter(x=>!sTab||x.w.includes(sTab)).map(x=>`<details class="story" data-id="${x.id}"><summary>${esc(x.t)}<span class="small">${esc((x.w.join(', ')||'No skills chosen')+'. '+secs(x))}${gaps(x)?'. Needs finishing':''}</span></summary><div class="sbody">${[['What was going on',x.si],['What you did',x.d],['What changed',x.r],['Short version for pitches',x.sh]].map(([h,v])=>v?`<div><h4>${h}</h4><p>${esc(v).replace(/\[[^\]]+\]/g,m=>`<mark>${m.slice(1,-1)}</mark>`)}</p></div>`:'').join('')}<div class="lb"><button type="button" data-s="ed" data-i="${x.id}">Edit</button><button type="button" data-s="cp" data-i="${x.id}">Copy</button><button type="button" data-s="rm" data-i="${x.id}">Delete</button></div></div></details>`).join('')||'<p class="small">No stories yet. Start with a project you enjoyed talking about. Three or four good ones will cover most interviews.</p>');
+ $('sList').querySelectorAll('details').forEach(x=>{if(opened.includes(x.dataset.id))x.open=true});if(!pq)ask2()}
+const ask2=()=>{const all=Object.entries(SKILL).flatMap(([k,v])=>v.map(q=>[k,q])).filter(x=>x[1]!==pq?.[1]);pq=all[Math.floor(Math.random()*all.length)];$('pQ').textContent=pq[1];$('pA').hidden=true};
+$('pNext').onclick=ask2;$('pShow').onclick=()=>{const f=stories().filter(x=>x.w.includes(pq[0])),x=f[Math.floor(Math.random()*f.length)];$('pA').textContent=x?`${x.t}\n\n${[x.si,x.d,x.r].filter(Boolean).join('\n\n')}`:`You don't have a story tagged ${pq[0]} yet. Add one, or tag one you already have.`;$('pA').hidden=false};
+// One form for both, drawn from these lists: [key, label, type, options, hint]
+const FORM={job:['job',[['t','Job title'],['co','Employer'],['u','Link to the advert','url'],['g','Type','sel',JT],['c','Closing date','date'],['s','Status','sel',JS],['a','Applied on','date'],['k','Interview or next step date','date'],['n','Notes','area',,'What they want, who to ask, what to send']]],story:['story',[['t','Name this story','wide'],['w','Skills it shows','chips',Object.keys(SKILL)],['si','What was going on?','area',,'The situation, who was involved and why it mattered'],['d','What did you do?','area',,'Your own part, step by step'],['r','What changed?','area',,'A result, a number, or what you learned'],['sh','Short version for pitches (optional)','area',,'One or two sentences']]]};
+let eK='',eId='',eWas='';
+const eRead=()=>Object.fromEntries(FORM[eK][1].map(([k,,ty])=>[k,ty==='chips'?[...$('edF').querySelectorAll('[name=chip]:checked')].map(c=>c.value):$('e_'+k).value.trim()]));
+function edit(kind,id,vals){eK=kind;eId=id||'';const x=vals||(kind==='job'?jobs():stories()).find(y=>y.id===id)||{g:'User research',s:'Saved',w:[]};$('edH').textContent=(id?'Edit ':'Add a ')+FORM[kind][0];$('edErr').hidden=true;
+ $('edF').innerHTML=FORM[kind][1].map(([k,l,ty,o,h])=>ty==='chips'?`<fieldset class="w"><legend>${l}</legend><div class="opt">${o.map((c,i)=>`<label style="display:flex;gap:8px;align-items:center;min-height:40px;font-weight:400;margin-right:10px"><input type="checkbox" name="chip" id="e_c${i}" value="${c}" ${x.w?.includes(c)?'checked':''} style="width:20px;min-height:20px;height:20px;margin:0;accent-color:var(--teal)">${c}</label>`).join('')}</div></fieldset>`:`<label class="${ty==='area'||ty==='wide'?'w':''}">${l}${ty==='sel'?`<select id="e_${k}">${o.map(c=>`<option>${c}</option>`).join('')}</select>`:ty==='area'?`<textarea id="e_${k}" rows="4" placeholder="${h||''}"></textarea>`:`<input id="e_${k}" type="${ty==='date'?'date':'text'}" ${ty==='url'?'inputmode="url" placeholder="https://"':''} autocomplete="off">`}</label>`).join('');
+ FORM[kind][1].forEach(([k,,ty])=>{if(ty!=='chips')$('e_'+k).value=x[k]??''});if(!vals)eWas=JSON.stringify(eRead());if(!$('ed').open)$('ed').showModal();$('ed').scrollTop=0;$('e_t').focus()}
+$('edF').onsubmit=e=>{e.preventDefault();const v=eRead(),bad=(m,f)=>{$('edErr').textContent=m;$('edErr').hidden=false;$(f).focus()};if(!v.t)return bad(eK==='job'?'Add a job title first.':'Give this story a name first.','e_t');
+ if(eK==='job'){if(v.u&&!web(v.u))return bad("That link doesn't look right. Paste the full address, or leave it empty.",'e_u');v.u=web(v.u);if(v.s==='Applied'&&!v.a)v.a=today()}
+ const[get,set]=eK==='job'?[jobs,jput]:[stories,sput],a=get();set(eId?a.map(x=>x.id===eId?{...x,...v}:x):[{id:nid(),...v},...a]);if(!eId&&eK==='job'){jTab='all';$('jFind').value=''}if(!eId&&eK==='story')sTab='';eWas='';$('ed').close();moods();toast('Saved.')};
+const eShut=()=>{const k=eK,id=eId,v=eRead(),was=eWas,dirty=was&&JSON.stringify(v)!==was;$('ed').close();if(dirty)toast('Changes not saved.',()=>edit(k,id,v))};
+$('edX').onclick=eShut;$('ed').addEventListener('cancel',e=>{e.preventDefault();eShut()});$('jAdd').onclick=()=>edit('job');$('sAdd').onclick=()=>edit('story');
+const jClick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const a=jobs(),x=a.find(y=>y.id===b.dataset.i),k=b.dataset.j;if(!x)return;if(k==='ed')return edit('job',x.id);const back=()=>{const c=jobs();jput(c.some(y=>y.id===x.id)?c.map(y=>y.id===x.id?x:y):[x,...c])};
+ if(k==='rm'){jput(a.filter(y=>y!==x));moods();return toast('Job deleted.',()=>{back();moods()})}
+ const to=JACT[x.s][1],sent=to==='Applied';jput(a.map(y=>y===x?{...y,s:to,a:sent&&!y.a?today():y.a}:y));if(sent)setW({done:now().done+1});draw();toast(to==='Interview'?'Well done. Add the interview date so you are reminded.':sent?'Application logged. Well done.':`Moved to ${to}.`,()=>{back();if(sent)setW({done:Math.max(0,now().done-1)});draw()});if(to==='Interview')edit('job',x.id)};
+$('jList').onclick=$('soonList').onclick=jClick;$('jFind').oninput=jobsDraw;$('jTabs').onclick=e=>{const k=e.target.dataset?.jt;if(k){jTab=k;jobsDraw();$('jTabs').querySelector(`[data-jt="${k}"]`).focus()}};
+$('sTabs').onclick=e=>{const k=e.target.dataset?.s2;if(k!==undefined){sTab=k;storyDraw();[...$('sTabs').children].find(b=>b.dataset.s2===k)?.focus()}};
+$('sList').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=stories(),i=a.findIndex(y=>y.id===b.dataset.i),x=a[i];if(!x)return;if(b.dataset.s==='ed')return edit('story',x.id);if(b.dataset.s==='cp')return copy([x.t,x.si,x.d,x.r].filter(Boolean).join('\n\n'),'Story');
+ sput(a.filter(y=>y!==x));moods();toast('Story deleted.',()=>{const c=stories();c.splice(i,0,x);sput(c);moods()})};
+$('f_story').onchange=e=>{const x=stories().find(y=>y.id===e.target.value),id=open,old=rows[id]?.proof||'';if(!x)return;put(id,{proof:short(x)});panel(true);e.target.value='';toast('Proof filled in.',()=>{put(id,{proof:old});if(open===id)panel(true)})};
+// Tabs follow the address, so each one can be bookmarked
+const TABS=['today','pitches','jobs','stories','reading'];let tab='today';
+function view(){const h=location.hash.slice(1);tab=TABS.includes(h)?h:'today';document.querySelectorAll('[data-v]').forEach(e=>e.hidden=!e.dataset.v.split(' ').includes(tab));document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(tab==='today'){stage='';$('find').value='';$('fTrack').value=''}draw()}
+addEventListener('hashchange',()=>{view();scrollTo(0,0)});
 let pick='',all4='';
-function moods(){news();later();const o=well(),t=today(),w=now();
+function moods(){news();later();jobsDraw();storyDraw();const o=well(),t=today(),w=now();
  html($('faces'),[1,2,3,4,5].map(m=>`<button type="button" data-m="${m}" aria-pressed="${w.m===m}">${face(m)}${MOOD[m]}</button>`).join(''));
  $('after').hidden=!w.m;$('say').textContent=SAY[w.m];html($('why'),Object.keys(WHY).map(k=>`<button type="button" data-w="${esc(k)}" aria-pressed="${w.w.includes(k)}">${esc(k)}</button>`).join(''));
  html($('tips2'),w.w.map(k=>`<li>${esc(WHY[k])}</li>`).join(''));$('tips2').hidden=!w.w.length;if(document.activeElement!==$('moodNote'))$('moodNote').value=w.n;
@@ -314,11 +394,11 @@ function draw(){
  $('ttl').textContent=stage||'Do next';
  const f=document.activeElement?.dataset?.id,fa=document.activeElement?.dataset?.a;
  // Show only as much as today's check-in allows, but never hide a call or interview due by tomorrow
- const w=now(),lim=w.m&&!stage&&!q&&!tr&&all4!==t?Math.max(0,CAP[w.m]-w.done):1e9;let left=lim;const shown=vis.filter(([r,n,d])=>r.stage==='Talking'&&d&&d<=plus(t,1)||left-->0),hid=vis.length-shown.length;
+ const w=now(),lim=tab==='today'&&w.m&&!stage&&!q&&!tr&&all4!==t?Math.max(0,CAP[w.m]-w.done):1e9;let left=lim;const shown=vis.filter(([r,n,d])=>r.stage==='Talking'&&d&&d<=plus(t,1)||left-->0),hid=vis.length-shown.length;
  $('calm').hidden=!hid;$('calm').firstElementChild.textContent=w.m===1?(shown.length?'Only fixed dates are showing today. The rest can wait.':'Nothing you need to do here today.'):lim?"That's enough for today. The rest can wait.":"You've done enough for today. Time to stop.";$('showAll').textContent=`Show ${hid} more`;
  moods();html($('list'),shown.map(([r,n,d])=>`<li><button type="button" class="r" data-id="${esc(r.id)}"><span><strong>${esc(r.name)}</strong><span class="small">${esc([r.track,r.contact].filter(Boolean).join(', '))}</span></span><span>${esc(n)}</span><span class="due ${d&&d<=t?'now':''}">${d?(d<t?'Since '+fmt(d):d===t?'Today':fmt(d)):esc(r.stage)}</span></button><button type="button" class="act" data-a="${esc(r.id)}" aria-label="${esc(act(r)[0]+': '+r.name)}">${esc(act(r)[0])}</button></li>`).join(''));
  if(f||fa)[...$('list').querySelectorAll('button')].find(b=>f?b.dataset.id===f:b.dataset.a===fa)?.focus();
- $('empty').hidden=vis.length>0;
+ $('empty').hidden=vis.length>0;$('add').hidden=tab!=='pitches'&&all.length>0;
  if(!vis.length)$('empty').innerHTML=!ready?`<p>${err?'Your list could not be opened.':'Opening your list…'}</p>`:!all.length?`<h2>Start with one organisation</h2><p>Add a team whose work you already like. You'll then get prompts for what to research, a place to draft the email, and a date to follow up.</p><p>Choose one track for each. A pitch that covers several at once can look unfocused.</p>`:`<p>${q||tr?'Nothing matches that search.':stage?'Nothing at this stage.':'Nothing open. Add your next organisation above.'}</p>`;
  $('msg').hidden=!err;$('msg').textContent=err;$('qGo').disabled=!ready;
 }
@@ -353,7 +433,7 @@ $('why').onclick=e=>{const k=e.target.dataset?.w;if(!k)return;const w=now().w;se
 $('moodNote').oninput=e=>{setW({n:e.target.value});if(pick===today())moods()};$('showAll').onclick=()=>{all4=today();draw()};
 $('days').onclick=e=>{const b=e.target.closest('button');if(b){pick=pick===b.dataset.d?'':b.dataset.d;moods()}};
 $('dayDel').onclick=()=>{const o=well(),d=pick,x=o[d];delete o[d];wsave(o);$('moodNote').blur();draw();toast('Check-in deleted.',()=>{const o=well();o[d]=x;wsave(o);draw()})};
-addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});addEventListener('storage',e=>{if(e.key===WK||e.key===LK)draw()});
+addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});addEventListener('storage',e=>{if(e.key===WK||e.key===LK||e.key===JK||e.key===SK)draw()});
 $('find').oninput=$('fTrack').onchange=draw;
 $('add').onsubmit=async e=>{e.preventDefault();const name=$('qName').value.trim();if(!name||!ready)return;
  if(Object.values(rows).some(r=>r.name.toLowerCase()===name.toLowerCase())){err=name+' is already on your list.';draw();return}
@@ -363,20 +443,21 @@ F.forEach(k=>$('f_'+k).addEventListener('input',e=>{const v=e.target.value,r=row
  if(k==='stage'&&v==='Sent'&&!r.sent)p.sent=today();if(k==='sent'&&v&&ST.indexOf(r.stage)<3)p.stage='Sent';
  if(k==='outcome'&&v&&r.stage==='Sent')p.stage=v==='Said no'?'Closed':'Talking';put(open,p)}));
 $('chk').onchange=e=>{const k=e.target.dataset.k;if(k)put(open,{[k]:e.target.checked})};
-let undo=null,tt;const toast=(t,u)=>{$('tTxt').textContent=t;undo=u;$('undo').hidden=!u;$('toast').hidden=false;($('me').open?$('me'):$('gd').open?$('gd'):$('dlg').open?$('dlg'):document.body).append($('toast'));clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)};
+let undo=null,tt;const toast=(t,u)=>{$('tTxt').textContent=t;undo=u;$('undo').hidden=!u;$('toast').hidden=false;($('ed').open?$('ed'):$('me').open?$('me'):$('gd').open?$('gd'):$('dlg').open?$('dlg'):document.body).append($('toast'));clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)};
 $('undo').onclick=()=>{undo&&undo();$('toast').hidden=true};
 const MK='speculative-tracker-me',MF=['name','link','ux','bd','ps','projects'];
 const me=()=>{let o={};try{o=JSON.parse(localStorage.getItem(MK))||{}}catch(e){}return Object.fromEntries(MF.map(k=>[k,String(o[k]??'')]))};
-const leads=()=>{const l=new Set([...me().projects.split('\n').map(x=>x.trim()),...Object.values(rows).map(r=>r.lead)].filter(x=>x&&x!=='Something else'));html($('f_lead'),['<option value="">Choose one project</option>',...[...l,'Something else'].map(x=>`<option value="${esc(x)}">${esc(x)}</option>`)].join(''))};
+const leads=()=>{const l=new Set([...me().projects.split('\n').map(x=>x.trim()),...Object.values(rows).map(r=>r.lead)].filter(x=>x&&x!=='Something else'));const ss=stories();$('stWrap').hidden=!ss.length;html($('f_story'),'<option value="">Choose a story</option>'+ss.map(x=>`<option value="${esc(x.id)}">${esc(x.t)}</option>`).join(''));$('f_story').value='';html($('f_lead'),['<option value="">Choose one project</option>',...[...l,'Something else'].map(x=>`<option value="${esc(x)}">${esc(x)}</option>`)].join(''))};
 $('meBtn').onclick=()=>{const u=me();MF.forEach(k=>$('u_'+k).value=u[k]);$('me').showModal()};$('meX').onclick=()=>$('me').close();
 MF.forEach(k=>$('u_'+k).oninput=()=>{try{localStorage.setItem(MK,JSON.stringify(Object.fromEntries(MF.map(f=>[f,$('u_'+f).value]))))}catch(e){toast('This browser is blocking saved data.')}});
-$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'speculative-tracker',me:me(),mood:well(),links:saved(),companies:rows},null,1)],{type:'application/json'}));a.download='application-tracker-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'speculative-tracker',me:me(),mood:well(),links:saved(),jobs:jobs(),stories:stories(),companies:rows},null,1)],{type:'application/json'}));a.download='application-tracker-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
 $('rsB').onclick=()=>$('rs').click();
 $('rs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=JSON.parse(await f.text());if(b.app!=='speculative-tracker')throw 0;let n=0;
  for(const[id,x]of Object.entries(b.companies||{})){if(!/^[a-z0-9]+$/.test(id)||!x?.name)continue;const r={id};[...F,'added'].forEach(k=>{if(x[k]!=null)r[k]=String(x[k])});['sent','followed','stepDate'].forEach(k=>{if(r[k]&&!/^\d{4}-\d\d-\d\d$/.test(r[k]))r[k]=''});Object.keys(MAN).forEach(k=>r[k]=!!x[k]);if(!ST.includes(r.stage))r.stage='Shortlist';await db.doc('companies/'+id).set(r);n++}
+ if(b.jobs)jput([...b.jobs,...jobs().filter(x=>!b.jobs.some(y=>y?.id===x.id))]);if(b.stories)sput([...b.stories,...stories().filter(x=>!b.stories.some(y=>y?.id===x.id))]);
  if(b.links)lput(lOK([...b.links,...saved()]));
  if(b.mood){wsave({...well(),...wOK(b.mood)});draw()}
- if(b.me){localStorage.setItem(MK,JSON.stringify(Object.fromEntries(MF.map(k=>[k,String(b.me[k]??'')]))));const u=me();MF.forEach(k=>$('u_'+k).value=u[k])}toast(`Restored ${n} ${n===1?'organisation':'organisations'}.`)}catch(x){toast("That file isn't a backup from this tracker.")}};
+ if(b.me){localStorage.setItem(MK,JSON.stringify(Object.fromEntries(MF.map(k=>[k,String(b.me[k]??'')]))));const u=me();MF.forEach(k=>$('u_'+k).value=u[k])}draw();toast('Backup restored.')}catch(x){toast("That file isn't a backup from this tracker.")}};
 const compose=r=>{const u=me(),ux=r.track==='User research',ps=r.track==='Psychology',g=(k,t)=>(r[k]||'').trim()||'['+t+']',dot=s=>/[.!?\]]$/.test(s)?s:s+'.';
  const body=`Dear ${(r.contact||'').trim().split(/\s+/)[0]||'[name]'},\n\n${dot(g('hook',"something specific they're working on, and why it matters to you"))}\n\n${dot((ux?u.ux:ps?u.ps:u.bd).trim()||'[one sentence about you]')} ${dot(g('gain',"what they'd gain from you"))}\n\n${dot(g('proof','one or two sentences of proof'+(r.lead&&r.lead!=='Something else'?' from '+r.lead:'')))}\n\nWould you be open to a 15-minute chat about where I could be useful to ${r.name}? I'm free [two or three days or times] and happy to fit around you.\n\nMy CV is attached${u.link.trim()?', and you can see my work at '+u.link.trim().replace(/^https?:\/\//,''):''}.\n\nKind regards,\n${u.name.trim()||'[your name]'}`;
  return{subject:`${ux?'User researcher':ps?'Psychology graduate':'Business development'} interested in opportunities at ${r.name}`,body}};
@@ -388,9 +469,9 @@ function ask(){const r=rows[gid],q=Q[gs];if(!r)return;$('gName').textContent=r.n
  if(!q){$('gNo').textContent='All done';$('gQ').textContent='Happy with how it reads?';$('gH').textContent='Use it, then edit it into your own voice. Highlighted parts still need filling.';$('gA').innerHTML='';$('gNext').textContent='Use this draft';return}
  $('gNo').textContent=`Question ${gs+1} of ${Q.length}`;$('gQ').textContent=q[1];$('gH').textContent=q[2];$('gNext').textContent=has(r,q[0])?'Next':'Skip for now';
  if(q[3])$('gA').innerHTML=`<div class="opt">${opts(q[0]).map(o=>`<button type="button" data-o="${esc(o)}" aria-pressed="${r[q[0]]===o}">${esc(o)}</button>`).join('')}</div>`;
- else{$('gA').innerHTML=q[0]==='contact'?'<input id="gI" autocomplete="off">':'<textarea id="gI"></textarea>';const e=$('gI');e.setAttribute('aria-label',q[1]);e.value=r[q[0]]||'';e.oninput=()=>{put(gid,{[q[0]]:e.value});preview();$('gNext').textContent=e.value.trim()?'Next':'Skip for now'};e.onkeydown=x=>{if(x.key==='Enter'&&!x.isComposing&&(q[0]==='contact'||x.ctrlKey||x.metaKey)){x.preventDefault();$('gNext').click()}};e.focus()}}
+ else{$('gA').innerHTML=q[0]==='contact'?'<input id="gI" autocomplete="off">':'<textarea id="gI"></textarea>';const e=$('gI');e.setAttribute('aria-label',q[1]);e.value=r[q[0]]||'';if(q[0]==='proof'&&stories().length)$('gA').insertAdjacentHTML('beforeend',`<p class="small" style="margin:12px 0 6px">Or use a story</p><div class="opt">${stories().slice(0,6).map(x=>`<button type="button" data-sx="${x.id}">${esc(x.t)}</button>`).join('')}</div>`);e.oninput=()=>{put(gid,{[q[0]]:e.value});preview();$('gNext').textContent=e.value.trim()?'Next':'Skip for now'};e.onkeydown=x=>{if(x.key==='Enter'&&!x.isComposing&&(q[0]==='contact'||x.ctrlKey||x.metaKey)){x.preventDefault();$('gNext').click()}};e.focus()}}
 function guide(id,at){const r=rows[id];if(!r)return;leads();gid=id;const m=Q.findIndex(q=>!has(r,q[0]));gs=at??(m<0?Q.length:m);if(r.stage==='Shortlist')put(id,{stage:'Research'});if(!$('gd').open)$('gd').showModal();ask()}
-$('gA').onclick=e=>{const o=e.target.dataset?.o;if(o){put(gid,{[Q[gs][0]]:o});gs++;ask()}};
+$('gA').onclick=e=>{const sx=stories().find(x=>x.id===e.target.dataset?.sx);if(sx){put(gid,{proof:short(sx)});ask();return}const o=e.target.dataset?.o;if(o){put(gid,{[Q[gs][0]]:o});gs++;ask()}};
 $('gBack').onclick=()=>{gs--;ask()};$('gNext').onclick=()=>{if(gs<Q.length){gs++;ask()}else{const id=gid;fill(id);$('gd').close();show(id);$('f_body').scrollIntoView({block:'center'})}};
 $('gClose').onclick=()=>$('gd').close();$('gd').onclose=()=>{const id=gid;gid='';if(pend[id])flush(id);if(open)panel(true);draw()};$('guide').onclick=()=>guide(open);
 const copy=async(t,w)=>{try{await navigator.clipboard.writeText(t);toast(w+' copied.')}catch(e){toast('Copying was blocked. Select the text and copy it yourself.')}};
@@ -402,7 +483,7 @@ $('close').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dl
 $('dlg').onclose=()=>{const id=open;open='';if(pend[id])flush(id);draw()};
 $('del').onclick=async()=>{const id=open,r=rows[id];$('del').disabled=true;clearTimeout(put[id]);delete pend[id];
  try{await chain[id];await db.doc('companies/'+id).delete();delete rows[id];$('dlg').close();draw();toast(r.name+' deleted.',async()=>{try{await db.doc('companies/'+id).set(r);rows[id]=r;draw()}catch(e){toast('Could not bring it back.')}})}catch(e){toast('Could not delete it. Please try again.')}$('del').disabled=false};
-async function start(s){s=s||{};if(s.q)$('qName').value=s.q;if(s.t)$('qTrack').value=s.t;stage=s.stage||'';draw();let want=s.open,wg=s.g;
+async function start(s){s=s||{};if(s.q)$('qName').value=s.q;if(s.t)$('qTrack').value=s.t;stage=s.stage||'';view();let want=s.open,wg=s.g;
  const timer=setTimeout(()=>{if(!ready){err='Your list is taking a while. Check you are signed in, then reopen this page.';draw()}},10000);
  db=window.claude?.use?await window.claude.use('db'):null;if(!db){clearTimeout(timer);err='Saving is not available in this view. Open the page on claude.ai while signed in.';draw();return}
  db.collection('companies').onSnapshot(sn=>{if(sn.metadata?.fromCache&&!sn.docs.length&&!ready)return;clearTimeout(timer);const n={};sn.docs.forEach(d=>{const x=d.data();if(x&&x.name){const id=x.id||d.id;n[id]={...x,id,stage:ST.includes(x.stage)?x.stage:'Shortlist',...pend[id]}}});rows=n;if(!ready)err='';ready=true;draw();if(open&&!rows[open])$('dlg').close();else if(open)panel();if(want){show(want);want=''}if(wg){guide(wg,s.gs);wg=''}},()=>{clearTimeout(timer);err='Your list could not be loaded. Reopen this page to try again.';draw()});}
