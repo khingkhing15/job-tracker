@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Speculative application tracker</title>
-<meta name="claude:search" content="A personal job search tracker for speculative applications. Add organisations to a shortlist, research them, draft a short pitch email with live checks, log when it was sent and see when to follow up. Drag organisations between stages on a train line, tick off the next task with one tap, or answer guided questions while the email builds itself. A daily mood check-in limits how many tasks show, to prevent burnout. Dark green and cream. Also a job application CRM or outreach pipeline.">
+<meta name="claude:search" content="A personal job search tracker for speculative applications. Add organisations to a shortlist, research them, draft a short pitch email with live checks, log when it was sent and see when to follow up. Drag organisations between stages on a train line, tick off the next task with one tap, or answer guided questions while the email builds itself. A daily mood check-in limits how many tasks show, to prevent burnout, and a news section sums up the job market for user research and business development. Dark green and cream. Also a job application CRM or outreach pipeline.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 <style>
@@ -95,6 +95,17 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>select,labe
 <ul id="list"></ul><div id="calm" hidden><p></p><button type="button" id="showAll"></button></div><div id="empty" class="empty"><p>Opening your list…</p></div>
 </div></main>
 
+<style>
+.news{background:var(--card);border-top:1px solid var(--line)}.news h2{font-size:26px}.news h3{font:600 20px/1.3 Fraunces,Georgia,serif;margin:30px 0 4px}
+.nt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.nt button{font-size:15px;padding:6px 14px}.nt [aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+#know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}#know article{border-top:1px solid var(--line);padding:18px 0}#know h4{margin:4px 0 6px;font-size:18px;line-height:1.35}#know p{margin:0}#know .so{margin-top:8px;color:var(--teal);font-weight:600}
+#heads{list-style:none;margin:8px 0 0;padding:0}#heads li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}#heads a{font-weight:600}
+@media(max-width:760px){#know{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band news" aria-labelledby="newsH"><div class="in"><h2 id="newsH">Job market news</h2>
+<div id="nQuiet" hidden><p>News is tucked away while you're having a harder day. You won't miss anything by skipping it.</p><button type="button" id="nShow">Show it anyway</button></div>
+<div id="nBody"><div class="nt" id="nTabs" role="group" aria-label="Filter news"></div><h3>Worth knowing</h3><p class="small" id="nAge" style="margin:0 0 12px"></p><div id="know"></div>
+<div id="live" hidden><h3>Latest headlines</h3><p class="small" style="margin:0">Collected automatically from Google News, so some may be less relevant.</p><ul id="heads"></ul></div></div></div></section>
 <style>
 .tips{background:light-dark(#dfe9dc,#18261d)}.tips .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.tips h2{font-size:24px}.tips ul{padding-left:20px;margin:12px 0 0}.tips li{margin-bottom:7px}
 @media(max-width:640px){.tips .in{grid-template-columns:minmax(0,1fr)}}
@@ -206,8 +217,27 @@ const wOK=o=>{const r={};if(o&&typeof o==='object')for(const[k,v]of Object.entri
 let wmem={};const well=()=>{try{return wOK(JSON.parse(localStorage.getItem(WK)||'{}'))}catch(e){return wmem}},wsave=o=>{wmem=o;try{localStorage.setItem(WK,JSON.stringify(o))}catch(e){}};
 const now=()=>well()[today()]||{m:0,w:[],n:'',done:0},setW=p=>{const o=well(),t=today();o[t]={...now(),...p};wsave(o)};
 const face=m=>`<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="${TINT[m]}"/><circle cx="18" cy="21" r="2.6" fill="#1a2e22"/><circle cx="34" cy="21" r="2.6" fill="#1a2e22"/><path d="${MOUTH[m]}" fill="${m===5?'#1a2e22':'none'}" stroke="#1a2e22" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// Summaries checked on NEWSDAY. Topics: r user research, b business development, m UK market
+const NEWSDAY='2026-12-17',TOP={'':'All',r:'User research',b:'Business development',m:'UK market'};
+const NEWS=[
+['r','2026-12-16','Researchers are finding work beyond tech companies','US hiring of user researchers is far below its 2022 level. Yet of those who changed jobs and stayed in research, 42% went to employers outside tech.','Include charities, health, finance and public services on your shortlist.','UX Research in 2026, Jyothi (Substack)','https://jyothiwrites.substack.com/p/2026-ux-research-biggest-moments'],
+['r','2026-11-16','Junior research roles are scarce, and AI comes up often','In a sample of 1,593 US job adverts, around 10% were aimed at early-career researchers and 35% mentioned AI.','Show any survey, statistics or AI evaluation work you have done.','The Voice of User','https://www.thevoiceofuser.com/who-is-getting-hired-in-ux-research-in-2026-and-what-theyre-getting-paid/'],
+['b','2026-06-08','Business development is a bright spot for new starters','LinkedIn data shows UK entry-level hiring up 16% for business development representatives, while 30 of the 38 entry-level jobs it tracked were shrinking. The report does not state the comparison period.','This may be your easier track for a first yes.','GOV.UK','https://www.gov.uk/government/publications/entry-level-hiring-in-the-uk-a-snapshot/a-snapshot-of-entry-level-hiring-in-the-uk'],
+['m','2026-12-17','The very smallest firms have cut back most','Firms with fewer than 10 staff had 38% fewer vacancies this autumn than last. Those with 10 to 49 staff had slightly more.','Start with studios and agencies of 10 people or more.','ByteStart, using ONS figures','https://www.bytestart.co.uk/news-insights/small-business-job-vacancies-employment-costs/'],
+['m','2026-12-15','Vacancies are low but fairly steady','The UK had about 704,000 vacancies from September to November, slightly fewer than in the summer.','Slow replies say more about the market than about you.','Office for National Statistics','https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/jobsandvacanciesintheuk/december2026'],
+['m','2026-12-07','London is hiring while the UK overall slows','Recruiters in London placed more people in permanent jobs for a fifth month in November. Across the UK, placements fell.','Add a few London or hybrid teams if that could work for you.','KPMG and REC, via S&P Global','https://www.pmi.spglobal.com/Public/Home/PressRelease/14e67d2777214de4aedc284fa334ca5c']];
+let nTop='',live=[],nOpen='';
+const fday=d=>day(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function news(){const m=now().m,low=(m===1||m===2)&&nOpen!==today();$('nQuiet').hidden=!low;$('nBody').hidden=low;
+ html($('nTabs'),Object.entries(TOP).map(([k,v])=>`<button type="button" data-n="${k}" aria-pressed="${nTop===k}">${v}</button>`).join(''));
+ const age=(day(today())-day(NEWSDAY))/864e5;$('nAge').textContent=`Summaries checked on ${fday(NEWSDAY)}.${age>45?' They may be out of date.':''}`;
+ html($('know'),NEWS.filter(n=>!nTop||n[0]===nTop).map(n=>`<article><span class="small">${TOP[n[0]]}, ${fday(n[1])}</span><h4>${esc(n[2])}</h4><p>${esc(n[3])}</p><p class="so">${esc(n[4])}</p><p class="small" style="margin-top:8px">Source: <a href="${esc(n[6])}">${esc(n[5])}</a></p></article>`).join(''));
+ const h=live.filter(x=>!nTop||x.topic===nTop).slice(0,nTop?6:9);$('live').hidden=!live.length;
+ html($('heads'),h.map(x=>`<li><a href="${esc(x.url)}">${esc(x.title)}</a><br><span class="small">${esc([x.source,fday(x.date)].filter(Boolean).join(', '))}</span></li>`).join('')||'<li class="small">No recent headlines for this topic.</li>')}
+$('nTabs').onclick=e=>{const k=e.target.dataset?.n;if(k!==undefined){nTop=k;news();$('nTabs').querySelector(`[data-n="${k}"]`).focus()}};$('nShow').onclick=()=>{nOpen=today();news()};
+if(/^https?:$/.test(location.protocol))fetch('api/news').then(r=>r.ok?r.json():{}).then(d=>{live=(Array.isArray(d.items)?d.items:[]).filter(x=>x&&/^https:\/\//.test(x.url)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&x.title&&TOP[x.topic]).filter((x,i,l)=>l.findIndex(y=>y.title===x.title)===i).sort((a,b)=>b.date.localeCompare(a.date));news()}).catch(()=>{});
 let pick='',all4='';
-function moods(){const o=well(),t=today(),w=now();
+function moods(){news();const o=well(),t=today(),w=now();
  html($('faces'),[1,2,3,4,5].map(m=>`<button type="button" data-m="${m}" aria-pressed="${w.m===m}">${face(m)}${MOOD[m]}</button>`).join(''));
  $('after').hidden=!w.m;$('say').textContent=SAY[w.m];html($('why'),Object.keys(WHY).map(k=>`<button type="button" data-w="${esc(k)}" aria-pressed="${w.w.includes(k)}">${esc(k)}</button>`).join(''));
  html($('tips2'),w.w.map(k=>`<li>${esc(WHY[k])}</li>`).join(''));$('tips2').hidden=!w.w.length;if(document.activeElement!==$('moodNote'))$('moodNote').value=w.n;
