@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Job search tracker</title>
-<meta name="claude:search" content="A personal job search tracker with five tabs. Today has a mood check-in that limits the to-do list and shows deadlines. Pitches tracks speculative applications on a train line. Jobs tracks advertised roles and closing dates. Stories holds interview examples with practice questions. Reading has job market news and saved links. Dark green and cream.">
+<meta name="claude:search" content="A personal job search tracker with five tabs. Today has a mood check-in that grows a small garden, with a breathing exercise, and limits the to-do list and shows deadlines. Pitches tracks speculative applications on a train line. Jobs tracks advertised roles and closing dates. Stories holds interview examples with practice questions. Reading has job market news and saved links. Dark green and cream.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 <style>
@@ -59,6 +59,18 @@ header h1{font-size:clamp(32px,5vw,46px)}
 #after{display:grid;gap:14px;margin-top:20px}#say{font-size:19px;font-weight:600;line-height:1.4}.why{display:flex;flex-wrap:wrap;gap:8px}.why button{min-height:44px;padding:6px 14px;font-size:15px;font-weight:400;border-color:light-dark(#9fb3a2,#4c6c5b)}.why [aria-pressed=true]{background:var(--teal);color:var(--on);font-weight:600}
 #tips2{margin:0;padding-left:20px}#tips2 li{margin-bottom:6px}
 #days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 4px;margin-top:16px}#days button{border:0;padding:4px 0;display:grid;justify-items:center;gap:3px;font-size:13px;font-weight:400}#days svg,#days i{width:36px;height:36px;display:block}#days i{border:2px dashed light-dark(#9fb3a2,#4c6c5b);border-radius:50%}#days button:disabled{opacity:1}#days [aria-pressed=true]{background:var(--card)}
+#garden{position:relative;overflow:hidden;border-radius:14px;margin-top:14px;background:linear-gradient(#cfe6ea,#f3ecd2);padding-top:74px}
+#garden[data-sky="1"]{background:linear-gradient(#9fb3bd,#d5dcd6)}#garden[data-sky="2"]{background:linear-gradient(#b9cdd3,#e4e6da)}#garden[data-sky="4"]{background:linear-gradient(#a9d8e6,#fbeec4)}#garden[data-sky="5"]{background:linear-gradient(#8fd0e6,#ffe7a3)}
+.hills{position:absolute;inset:60px 0 0;width:100%;height:calc(100% - 60px)}
+.sun{position:absolute;width:56px;height:56px;border-radius:50%;background:#edc04f;right:12%;top:58px;transition:top 1.2s,box-shadow 1.2s}[data-sky="1"] .sun,[data-sky="2"] .sun{top:90px}[data-sky="4"] .sun{top:22px}[data-sky="5"] .sun{top:12px;box-shadow:0 0 0 12px #edc04f55}
+.cloud{position:absolute;width:104px;fill:#fffdf7;opacity:.85;transition:opacity 1s;animation:drift 14s ease-in-out infinite alternate}.c1{left:8%;top:14px}.c2{left:46%;top:26px;width:80px;animation-duration:19s}[data-sky="1"] .cloud{fill:#dfe5e5;opacity:1}[data-sky="5"] .cloud{opacity:.35}
+.rain{display:none;position:absolute;inset:40px 0 0;background:repeating-linear-gradient(100deg,transparent 0 22px,#5f7f8c66 22px 24px);-webkit-mask:repeating-linear-gradient(#000 0 12px,transparent 12px 30px);mask:repeating-linear-gradient(#000 0 12px,transparent 12px 30px);animation:rain 1.1s linear infinite;pointer-events:none;z-index:2;opacity:.6}[data-sky="1"] .rain{display:block}
+@keyframes drift{to{transform:translateX(26px)}}@keyframes rain{to{-webkit-mask-position:0 30px;mask-position:0 30px}}@keyframes grow{0%{transform:scale(0)}70%{transform:scale(1.12)}}@keyframes sway{25%{transform:rotate(-9deg)}60%{transform:rotate(7deg)}85%{transform:rotate(-3deg)}}
+#garden #days{position:relative;z-index:3;margin:0;gap:10px 0;padding:0 6px 8px}#garden #days button{color:#1a2e22;font-weight:600;padding:0 0 4px;min-height:96px;align-content:end;border-radius:10px;gap:0}#garden #days svg{width:100%;max-width:56px;height:80px;transform-origin:50% 100%}#garden #days [aria-pressed=true]{background:#fffdf7b8}#garden #days button:focus-visible{outline-color:#1a2e22}
+#days .new svg{animation:grow .9s cubic-bezier(.3,1.3,.5,1)}#days .sway svg,#days button:not(:disabled):hover svg{animation:sway .9s}
+#calmBtns{display:flex;flex-wrap:wrap;gap:10px}#calmBtns button{border-color:light-dark(#9fb3a2,#4c6c5b)}
+#breathe,#letgo{background:var(--card);border-radius:14px;padding:22px;display:grid;gap:14px}#breathe{justify-items:center;text-align:center}#orb{width:180px;height:180px;display:grid;place-items:center;position:relative}#orb i{position:absolute;inset:0;border-radius:50%;background:#7fc0a8;transform:scale(.5)}#orb b{position:relative;font:600 21px/1.2 Fraunces,Georgia,serif;color:#1a2e22}
+#letgo textarea{transition:none}#letgo.off textarea{transition:transform 2.2s ease-in,opacity 2.2s ease-in;transform:translateY(-130px) scale(.6) rotate(-4deg);opacity:0}
 #dayTxt{margin-top:12px!important}#heavy{background:var(--card);border-radius:10px;padding:16px 18px}
 .help{grid-column:1/-1;border-top:1px solid light-dark(#b9cbb9,#34463a)}.help summary{cursor:pointer;font-weight:600;min-height:48px;padding-top:14px}.help ul{margin:8px 0 0;padding-left:20px}.help li{margin-bottom:6px}
 #calm{border-radius:12px;background:var(--card);border:1px solid var(--line);padding:18px;margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}#calm p{margin:0;flex:1 1 260px}
@@ -66,9 +78,14 @@ header h1{font-size:clamp(32px,5vw,46px)}
 </style>
 <section data-v="today" class="band mood" aria-labelledby="moodH"><div class="in">
 <div><h2 id="moodH">How are you feeling today?</h2><div class="faces" id="faces" role="group" aria-labelledby="moodH"></div>
+<div id="calmBtns" style="margin-top:18px"><button type="button" id="bGo" aria-expanded="false">Breathe for a minute</button><button type="button" id="wGo" aria-expanded="false">Let go of a worry</button></div>
+<div id="breathe" hidden style="margin-top:14px"><div id="orb"><i></i><b id="orbT">Ready?</b></div><p class="small" id="orbN" role="status"></p><button type="button" id="bStop">Stop</button></div>
+<div id="letgo" hidden style="margin-top:14px"><label>What's on your mind?<textarea id="worry" maxlength="1000" placeholder="Write it here, then let it drift off"></textarea></label><p class="small" id="wTxt" role="status">This is never saved anywhere.</p><div class="row"><button type="button" class="go" id="wOff">Let it go</button><button type="button" id="wX">Close</button></div></div>
 <div id="after" hidden><p id="say" role="status"></p><p>Is anything weighing on you? <span class="small">Optional</span></p><div class="why" id="why" role="group" aria-label="What is weighing on you"></div><ul id="tips2"></ul>
 <label>A note to yourself<textarea id="moodNote" maxlength="2000" placeholder="Anything you want to get out of your head"></textarea></label></div></div>
-<div><h2>Your last two weeks</h2><div id="days"></div><p class="small" id="dayTxt"></p><button type="button" id="dayDel" hidden style="margin-top:10px">Delete this check-in</button><p id="heavy" style="margin-top:16px" hidden>It's been a heavy few days. Consider a full day away from job hunting, and tell someone you trust how it's going. If feeling low lasts more than two weeks or gets in the way of daily life, a GP can help.</p></div>
+<div><h2>Your garden</h2><p class="small" style="margin:4px 0 0">Every check-in grows something, whatever kind of day it was.</p>
+<div id="garden" data-sky="0"><div class="sun"></div><svg class="cloud c1" viewBox="0 -14 120 62" aria-hidden="true"><path d="M20 46a17 17 0 0 1 3-34 26 26 0 0 1 48-3 20 20 0 0 1 30 37z"/></svg><svg class="cloud c2" viewBox="0 -14 120 62" aria-hidden="true"><path d="M20 46a17 17 0 0 1 3-34 26 26 0 0 1 48-3 20 20 0 0 1 30 37z"/></svg><div class="rain"></div>
+<svg class="hills" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q90 5 200 45T400 30V300H0z" fill="#b5d3a0"/><path d="M0 95Q120 50 240 85T400 75V300H0z" fill="#9cc48c"/><path d="M0 190Q130 160 260 182T400 172V300H0z" fill="#86b57c"/></svg><div id="days"></div></div><p class="small" id="dayTxt"></p><button type="button" id="dayDel" hidden style="margin-top:10px">Delete this check-in</button><p id="heavy" style="margin-top:16px" hidden>It's been a heavy few days. Consider a full day away from job hunting, and tell someone you trust how it's going. If feeling low lasts more than two weeks or gets in the way of daily life, a GP can help.</p></div>
 <details class="help" id="help"><summary>Need to talk to someone?</summary><p>If you're in the UK:</p><ul><li><strong>Samaritans:</strong> call 116 123, free, day or night, about anything that's troubling you.</li><li><strong>Shout:</strong> text SHOUT to 85258, free and at any hour, if you'd rather type.</li><li><strong>NHS 111:</strong> call 111 and choose the mental health option if you need help urgently.</li><li><strong>999 or A&amp;E:</strong> if your life or someone else's is at risk.</li></ul></details>
 <p class="small" style="grid-column:1/-1">Check-ins stay in this browser and in any backup you download. This is a way to pace yourself, not a medical tool.</p>
 </div></section>
@@ -358,14 +375,32 @@ $('f_story').onchange=e=>{const x=stories().find(y=>y.id===e.target.value),id=op
 const TABS=['today','pitches','jobs','stories','reading'];let tab='today';
 function view(){const h=location.hash.slice(1);tab=TABS.includes(h)?h:'today';document.querySelectorAll('[data-v]').forEach(e=>e.hidden=!e.dataset.v.split(' ').includes(tab));document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(tab==='today'){stage='';$('find').value='';$('fTrack').value=''}draw()}
 addEventListener('hashchange',()=>{view();scrollTo(0,0)});
+// Each mood grows its own plant. None of them is the 'bad' one.
+const PLANT=['','fern','bluebell','daisy','tulip','sunflower'],stem=(x='30')=>`<path d="M30 90Q${x} 60 30 34" fill="none" stroke="#2f6b46" stroke-width="3.5" stroke-linecap="round"/>`,leaf='<path d="M30 76Q14 74 11 60Q27 60 30 76M30 70Q46 67 49 54Q33 55 30 70" fill="#3f8558"/>';
+const petals=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join(''),ART=['',
+ `<path d="M30 90Q27 50 34 14" fill="none" stroke="#1f5a3d" stroke-width="3"/>`+[0,1,2,3,4,5].map(i=>{const y=76-i*11,w=21-i*2.7;return`<path d="M30 ${y}q-${w*.6} -11 -${w} -7q${w*.4} 10 ${w} 7M31 ${y-3}q${w*.6} -11 ${w} -7q-${w*.4} 10 -${w} 7" fill="${i%2?'#2f7a52':'#3d8f62'}"/>`}).join(''),
+ '<path d="M28 90Q26 44 40 24" fill="none" stroke="#2f6b46" stroke-width="3.5" stroke-linecap="round"/><path d="M28 88Q10 70 9 48Q25 62 28 88" fill="#3f8558"/>'+[[42,26],[34,40],[46,46],[29,55]].map(([x,y])=>`<path d="M${x-7} ${y+13}Q${x-7} ${y} ${x} ${y}T${x+7} ${y+13}l-3.5 -2.5l-3.5 3.5l-3.5 -3.5z" fill="#5b6fc4"/><path d="M${x} ${y}q7 0 7 13l-3.5 -2.5z" fill="#4657a6"/>`).join(''),
+ stem(27)+leaf+petals(10,a=>`<ellipse cx="30" cy="17" rx="4.6" ry="11" fill="#fffdf7" stroke="#d9d4c2" stroke-width=".7" transform="rotate(${a} 30 30)"/>`)+'<circle cx="30" cy="30" r="7.5" fill="#edc04f"/>',
+ stem(33)+'<path d="M30 88Q12 72 14 46Q28 60 30 88M30 88Q48 74 47 52Q34 64 30 88" fill="#3f8558"/><path d="M16 14Q15 40 30 40T44 14L37 22L30 10L23 22z" fill="#d8694f"/><path d="M30 10L37 22L44 14Q45 40 30 40Q38 28 30 10" fill="#bd5440"/>',
+ stem(28)+leaf+petals(14,a=>`<ellipse cx="30" cy="11" rx="4.4" ry="10" fill="${a/25%2<1?'#f0b429':'#e39b1c'}" transform="rotate(${a} 30 28)"/>`)+'<circle cx="30" cy="28" r="11" fill="#5b3a1e"/><circle cx="30" cy="28" r="6" fill="#7a5230"/>'];
+const plant=m=>`<svg viewBox="0 0 60 90" aria-hidden="true">${m?ART[m]:'<path d="M22 90q-1 -9 -6 -13M30 90q0 -11 2 -16M38 90q1 -8 6 -11" fill="none" stroke="#5c9460" stroke-width="3" stroke-linecap="round"/>'}</svg>`;
+let grew='',bT=0,bOn=0;
+// One minute: in for 4, out for 6, six times
+const orb=()=>$('orb').firstElementChild;
+function bEnd(msg){clearTimeout(bT);bOn++;orb().getAnimations().forEach(a=>a.cancel());$('orbT').textContent=msg?'Done':'Ready?';$('orbN').textContent=msg||'';$('bStop').textContent='Close'}
+function bRun(){const id=++bOn;$('bStop').textContent='Stop';let n=0;const go=inn=>{if(id!==bOn)return;if(inn&&n===6)return bEnd('Nicely done. Carry on when you feel ready.');$('orbT').textContent=inn?'Breathe in':'Breathe out';if(inn)$('orbN').textContent=`Breath ${++n} of 6. Stop any time if it feels uncomfortable.`;
+ const ms=inn?4000:6000;if(!still.matches)orb().animate([{transform:`scale(${inn?.5:1})`},{transform:`scale(${inn?1:.5})`}],{duration:ms,easing:'ease-in-out',fill:'forwards'});bT=setTimeout(()=>go(!inn),ms)};go(true)}
+const bShow=o=>{$('breathe').hidden=!o;$('bGo').setAttribute('aria-expanded',o);if(o){wShow(false);bRun()}else bEnd()},wShow=o=>{$('letgo').hidden=!o;$('wGo').setAttribute('aria-expanded',o);$('worry').value='';$('letgo').classList.remove('off');$('wTxt').textContent='This is never saved anywhere.';if(o){bShow(false);$('worry').focus()}};
+$('bGo').onclick=()=>bShow($('breathe').hidden);$('bStop').onclick=()=>{bShow(false);$('bGo').focus()};$('wGo').onclick=()=>wShow($('letgo').hidden);$('wX').onclick=()=>{wShow(false);$('wGo').focus()};
+$('wOff').onclick=()=>{if(!$('worry').value.trim())return $('worry').focus();$('letgo').classList.add('off');$('wOff').disabled=true;setTimeout(()=>{$('letgo').classList.remove('off');$('worry').value='';$('wOff').disabled=false;$('wTxt').textContent="Gone, and not saved. If it comes back, that's normal. You can tell someone about it, too."},still.matches?0:2200)};
 let pick='',all4='';
 function moods(){news();later();jobsDraw();storyDraw();const o=well(),t=today(),w=now();
  html($('faces'),[1,2,3,4,5].map(m=>`<button type="button" data-m="${m}" aria-pressed="${w.m===m}">${face(m)}${MOOD[m]}</button>`).join(''));
  $('after').hidden=!w.m;$('say').textContent=SAY[w.m];html($('why'),Object.keys(WHY).map(k=>`<button type="button" data-w="${esc(k)}" aria-pressed="${w.w.includes(k)}">${esc(k)}</button>`).join(''));
  html($('tips2'),w.w.map(k=>`<li>${esc(WHY[k])}</li>`).join(''));$('tips2').hidden=!w.w.length;if(document.activeElement!==$('moodNote'))$('moodNote').value=w.n;
  const ds=Array.from({length:14},(_,i)=>plus(t,i-13));if(!o[pick]?.m)pick='';
- html($('days'),ds.map(d=>{const m=o[d]?.m,l=day(d).toLocaleDateString('en-GB',{weekday:'short'});return`<button type="button" data-d="${d}" ${m?'':'disabled'} aria-pressed="${pick===d}" aria-label="${fmt(d)}: ${m?MOOD[m]:'no check-in'}">${m?face(m):'<i></i>'}${d===t?'Today':l}</button>`}).join(''));
- const p=o[pick];$('dayTxt').textContent=p?`${fmt(pick)}: ${MOOD[p.m]}.${p.w.length?' '+p.w.join(', ')+'.':''}${p.n?' '+p.n:''}`:ds.some(d=>o[d]?.m)?'Tap a day to look back. Gaps are fine.':'Your check-ins will appear here. Gaps are fine.';$('dayDel').hidden=!p;
+ html($('days'),ds.map(d=>{const m=o[d]?.m,l=day(d).toLocaleDateString('en-GB',{weekday:'short'});return`<button type="button" data-d="${d}" class="${grew===d?'new':''}" ${m?'':'disabled'} aria-pressed="${pick===d}" aria-label="${fmt(d)}: ${m?MOOD[m]+', '+PLANT[m]:'no check-in'}">${plant(m)}${d===t?'Today':l}</button>`}).join(''));
+ $('garden').dataset.sky=w.m;const p=o[pick];$('dayTxt').textContent=p?`${fmt(pick)}: ${MOOD[p.m]}.${p.w.length?' '+p.w.join(', ')+'.':''}${p.n?' '+p.n:''}`:ds.some(d=>o[d]?.m)?'Tap a plant to look back at that day. Gaps are fine.':'Pick a face to grow your first plant. Gaps are fine.';$('dayDel').hidden=!p;
  $('heavy').hidden=ds.slice(-7).filter(d=>[1,2].includes(o[d]?.m)).length<3}
 // One-tap action for each row: [label, fields to change] or [label, null, 'guide' | 'open']
 function act(r){const t=today();
@@ -428,10 +463,10 @@ $('line').addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g){if(Math
 addEventListener('pointerup',e=>{if(!drag)return;const{id,g}=drag,o=g&&over(e),box=g?.getBoundingClientRect();drop();if(o&&rows[id]&&rows[id].stage!==o.dataset.st)change(id,{stage:o.dataset.st},box)});
 addEventListener('pointercancel',drop);addEventListener('keydown',e=>{if(e.key==='Escape')drop()});
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.id)return show(b.dataset.id);const id=b.dataset.a,[,p,w]=act(rows[id]);p?change(id,p):w==='guide'?guide(id):show(id)};
-$('faces').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;all4='';setW({m:now().m===m?0:m});draw();$('faces').querySelector(`[data-m="${m}"]`).focus()};
+$('faces').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;all4='';grew=now().m===m?'':today();setW({m:now().m===m?0:m});draw();grew='';$('faces').querySelector(`[data-m="${m}"]`).focus()};
 $('why').onclick=e=>{const k=e.target.dataset?.w;if(!k)return;const w=now().w;setW({w:w.includes(k)?w.filter(x=>x!==k):[...w,k]});moods();[...$('why').children].find(b=>b.dataset.w===k).focus()};
 $('moodNote').oninput=e=>{setW({n:e.target.value});if(pick===today())moods()};$('showAll').onclick=()=>{all4=today();draw()};
-$('days').onclick=e=>{const b=e.target.closest('button');if(b){pick=pick===b.dataset.d?'':b.dataset.d;moods()}};
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){const d=b.dataset.d;pick=pick===d?'':d;moods();const x=$('days').querySelector(`[data-d="${d}"]`);x.classList.add('sway');x.focus()}};
 $('dayDel').onclick=()=>{const o=well(),d=pick,x=o[d];delete o[d];wsave(o);$('moodNote').blur();draw();toast('Check-in deleted.',()=>{const o=well();o[d]=x;wsave(o);draw()})};
 addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});addEventListener('storage',e=>{if(e.key===WK||e.key===LK||e.key===JK||e.key===SK)draw()});
 $('find').oninput=$('fTrack').onchange=draw;
